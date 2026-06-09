@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAB — The Audio Box</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --lime: #C8F135;
+    --lime-dim: rgba(200,241,53,0.08);
+    --lime-border: rgba(200,241,53,0.2);
+    --black: #0a0a0a;
+    --surface: #111111;
+    --surface2: #161616;
+    --border: rgba(255,255,255,0.06);
+    --text: #ffffff;
+    --muted: #888888;
+    --faint: #444444;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 64px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Inter', sans-serif; font-weight: 700;
+    font-size: 20px; letter-spacing: -1px; color: #fff;
+    text-decoration: none;
+  }
+  .nav-logo em { color: var(--lime); font-style: normal; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--black); background: var(--lime);
+    padding: 9px 20px; border-radius: 3px;
+    text-decoration: none; font-weight: 600;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .nav-hamburger span { display: block; width: 22px; height: 1.5px; background: #fff; transition: all 0.25s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 0 48px 72px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: var(--black);
+  }
+  .hero-waveform {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 220px; display: flex; align-items: flex-end;
+    gap: 3px; padding: 0 48px; opacity: 0.12; z-index: 1;
+    pointer-events: none;
+  }
+  .hero-waveform span {
+    flex: 1; background: var(--lime);
+    border-radius: 2px 2px 0 0;
+    animation: pulse 2.4s ease-in-out infinite alternate;
+  }
+  @keyframes pulse {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-eyebrow {
+    font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--lime); margin-bottom: 24px; display: flex;
+    align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 32px; height: 1px; background: var(--lime);
+  }
+  .hero-headline {
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 300; letter-spacing: -3px; line-height: 0.95;
+    margin-bottom: 32px; color: #fff;
+  }
+  .hero-headline strong { font-weight: 700; color: var(--lime); }
+  .hero-sub {
+    font-size: 15px; color: var(--muted); max-width: 520px;
+    line-height: 1.7; margin-bottom: 44px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+    font-weight: 600; color: var(--black); background: var(--lime);
+    padding: 14px 28px; border-radius: 3px; text-decoration: none;
+    transition: opacity 0.2s; display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-ghost {
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+    font-weight: 500; color: #fff;
+    border: 0.5px solid rgba(255,255,255,0.3);
+    padding: 14px 28px; border-radius: 3px; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: #fff; }
+  .hero-scroll {
+    position: absolute; bottom: 32px; right: 48px; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .hero-scroll span {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--faint);
+    writing-mode: vertical-rl;
+  }
+  .hero-scroll-line {
+    width: 1px; height: 48px; background: linear-gradient(to bottom, var(--faint), transparent);
+    animation: scrollline 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollline {
+    0%,100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.4); opacity: 0.4; }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 48px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--lime); margin-bottom: 18px; display: flex;
+    align-items: center; gap: 10px;
+  }
+  .section-eyebrow::before {
+    content: ''; display: block; width: 24px; height: 1px; background: var(--lime);
+  }
+  .section-title {
+    font-size: clamp(32px, 4vw, 52px); font-weight: 300;
+    letter-spacing: -1.5px; line-height: 1.05; margin-bottom: 20px;
+  }
+  .section-title strong { font-weight: 700; }
+  .section-lead { font-size: 15px; color: var(--muted); max-width: 540px; line-height: 1.75; }
+  .rule { width: 100%; height: 0.5px; background: var(--border); margin: 60px 0; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--surface); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-top: 56px; }
+  .about-body { font-size: 15px; color: var(--muted); line-height: 1.8; }
+  .about-body p + p { margin-top: 16px; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 0.5px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .stat {
+    background: var(--surface2); padding: 28px 24px;
+  }
+  .stat-num { font-size: 36px; font-weight: 700; color: var(--lime); letter-spacing: -2px; line-height: 1; margin-bottom: 6px; }
+  .stat-label { font-size: 11px; letter-spacing: 1px; color: var(--muted); }
+
+  /* ── SERVICES ── */
+  #services { background: var(--black); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 0.5px solid var(--border); border-radius: 6px; overflow: hidden; margin-top: 56px; }
+  .service-card {
+    background: var(--surface); padding: 32px 28px;
+    transition: background 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--lime); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover { background: var(--surface2); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 36px; height: 36px; border: 0.5px solid var(--lime-border);
+    border-radius: 4px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .service-icon svg { width: 16px; height: 16px; stroke: var(--lime); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .service-title { font-size: 14px; font-weight: 600; margin-bottom: 10px; letter-spacing: -0.3px; }
+  .service-body { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  /* ── STUDIO ── */
+  #studio { background: var(--surface); }
+  .studio-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 56px; }
+  .studio-price-block {
+    background: var(--black); border: 0.5px solid var(--border);
+    border-radius: 8px; padding: 40px; position: relative; overflow: hidden;
+  }
+  .studio-price-block::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--lime);
+  }
+  .price-main { font-size: 72px; font-weight: 700; color: var(--lime); letter-spacing: -4px; line-height: 1; }
+  .price-sub { font-size: 12px; letter-spacing: 2px; color: var(--muted); margin-top: 6px; text-transform: uppercase; }
+  .studio-divider { width: 100%; height: 0.5px; background: var(--border); margin: 28px 0; }
+  .studio-features { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .studio-features li {
+    display: flex; gap: 12px; align-items: flex-start;
+    font-size: 13px; color: var(--muted); line-height: 1.5;
+  }
+  .studio-features li::before {
+    content: ''; display: block; width: 5px; height: 5px;
+    background: var(--lime); border-radius: 50%; margin-top: 6px; flex-shrink: 0;
+  }
+  .studio-right .section-title { margin-bottom: 16px; }
+  .studio-quote {
+    border-left: 2px solid var(--lime); padding-left: 20px;
+    font-size: 16px; font-style: italic; color: #ccc;
+    line-height: 1.6; margin: 28px 0;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--black); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 56px; }
+  .edu-card {
+    background: var(--surface); border: 0.5px solid var(--border);
+    border-radius: 6px; padding: 36px 32px; position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .edu-card:hover { border-color: var(--lime-border); }
+  .edu-card.featured {
+    grid-column: 1 / -1; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+    border-color: var(--lime-border);
+  }
+  .edu-card.featured::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--lime);
+  }
+  .edu-num { font-size: 64px; font-weight: 700; color: var(--lime); letter-spacing: -4px; line-height: 1; margin-bottom: 8px; }
+  .edu-title { font-size: 18px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 12px; }
+  .edu-body { font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .edu-steps { list-style: none; margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .edu-steps li { display: flex; gap: 14px; font-size: 13px; color: var(--muted); }
+  .edu-steps li span { color: var(--lime); font-weight: 600; font-size: 11px; min-width: 20px; }
+  .edu-coming { opacity: 0.5; }
+  .edu-badge {
+    display: inline-block; font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--lime); border: 0.5px solid var(--lime-border);
+    padding: 4px 10px; border-radius: 20px; margin-bottom: 16px;
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--surface); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+  .testi-card {
+    background: var(--surface2); border: 0.5px solid var(--border);
+    border-radius: 6px; padding: 28px 24px;
+  }
+  .testi-quote { font-size: 13px; color: #bbb; line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+  .testi-author { font-size: 11px; letter-spacing: 1px; color: var(--muted); }
+  .testi-author strong { color: var(--lime); font-style: normal; display: block; font-size: 12px; letter-spacing: 0; margin-bottom: 2px; }
+  .testi-marks { color: var(--lime); font-size: 24px; line-height: 1; margin-bottom: 12px; font-style: normal; font-weight: 700; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--black); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 56px; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  .form-group label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: var(--surface); border: 0.5px solid var(--border);
+    border-radius: 4px; padding: 12px 14px; color: #fff;
+    font-family: 'Inter', sans-serif; font-size: 13px;
+    transition: border-color 0.2s; outline: none;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--lime-border); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group select option { background: #111; }
+  .form-submit {
+    display: flex; align-items: center; gap: 16px; margin-top: 6px; flex-wrap: wrap;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 28px; }
+  .contact-info-item { display: flex; flex-direction: column; gap: 5px; }
+  .contact-info-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--faint); }
+  .contact-info-value { font-size: 14px; color: var(--muted); }
+  .contact-info-value a { color: var(--lime); text-decoration: none; }
+  .contact-info-value a:hover { text-decoration: underline; }
+  .whatsapp-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #25D366; color: #fff;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600;
+    padding: 13px 24px; border-radius: 3px; text-decoration: none;
+    transition: opacity 0.2s; margin-top: 6px;
+  }
+  .whatsapp-btn:hover { opacity: 0.9; }
+  .whatsapp-btn svg { width: 18px; height: 18px; fill: #fff; flex-shrink: 0; }
+  .social-links { display: flex; gap: 14px; margin-top: 8px; flex-wrap: wrap; }
+  .social-link {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); border: 0.5px solid var(--border);
+    padding: 8px 14px; border-radius: 3px; text-decoration: none;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .social-link:hover { color: var(--lime); border-color: var(--lime-border); }
+
+  /* ── FLOATING WHATSAPP ── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    width: 54px; height: 54px; border-radius: 50%;
+    background: #25D366; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.35);
+    text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.08); box-shadow: 0 6px 32px rgba(37,211,102,0.5); }
+  .wa-float svg { width: 26px; height: 26px; fill: #fff; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--surface); border-top: 0.5px solid var(--border);
+    padding: 40px 48px; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: gap;
+  }
+  .footer-logo { font-weight: 700; font-size: 18px; letter-spacing: -1px; }
+  .footer-logo em { color: var(--lime); font-style: normal; }
+  .footer-copy { font-size: 11px; color: var(--faint); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 11px; letter-spacing: 1px; color: var(--faint); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--muted); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+    #hero, section { padding-left: 24px; padding-right: 24px; }
+    .hero-waveform { padding: 0 24px; }
+    .hero-scroll { right: 24px; }
+    .about-grid, .studio-layout, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .edu-card.featured { grid-template-columns: 1fr; gap: 24px; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 20px; text-align: center; padding: 32px 24px; }
+    .footer-links { justify-content: center; }
+    .hero-headline { letter-spacing: -2px; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── MOBILE NAV MENU ── */
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 99;
+    background: rgba(10,10,10,0.98);
+    flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-size: 22px; font-weight: 300; letter-spacing: -0.5px;
+    color: #fff; text-decoration: none; transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--lime); }
+  .mobile-menu-close {
+    position: absolute; top: 20px; right: 24px;
+    background: none; border: none; color: #fff;
+    font-size: 28px; cursor: pointer; line-height: 1;
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a class="wa-float" href="https://wa.me/447700000000?text=Hi%20TAB%2C%20I%27d%20like%20to%20find%20out%20more%20about%20your%20services." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 1C7.729 1 1 7.729 1 16c0 2.638.686 5.117 1.887 7.271L1 31l7.979-1.857A14.945 14.945 0 0016 31c8.271 0 15-6.729 15-15S24.271 1 16 1zm0 27.273c-2.385 0-4.607-.658-6.509-1.798l-.466-.278-4.734 1.102 1.124-4.614-.305-.478A12.254 12.254 0 013.727 16C3.727 9.24 9.24 3.727 16 3.727S28.273 9.24 28.273 16 22.76 28.273 16 28.273zm6.728-9.2c-.368-.185-2.178-1.074-2.515-1.197-.337-.122-.582-.184-.827.185-.245.368-.95 1.197-1.165 1.443-.214.245-.428.276-.796.092-.368-.184-1.555-.573-2.96-1.827-1.094-.977-1.834-2.184-2.048-2.552-.214-.368-.023-.567.161-.75.165-.165.368-.43.552-.644.184-.214.245-.368.368-.613.122-.245.061-.46-.031-.644-.092-.184-.827-1.993-1.133-2.73-.298-.717-.601-.62-.827-.631-.214-.01-.46-.013-.705-.013s-.643.092-.98.46c-.337.368-1.288 1.258-1.288 3.067s1.319 3.557 1.503 3.802c.184.245 2.595 3.963 6.29 5.558.879.38 1.565.607 2.1.777.883.281 1.687.241 2.323.146.708-.106 2.178-.89 2.485-1.75.306-.859.306-1.595.214-1.75-.092-.154-.337-.245-.705-.43z"/>
+  </svg>
+</a>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="toggleMenu()" aria-label="Close menu">×</button>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#studio" onclick="toggleMenu()">Studio</a>
+  <a href="#education" onclick="toggleMenu()">Education</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">T<em>A</em>B</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#studio">Studio</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Book now</a>
+  <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-waveform" id="waveform"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">The Audio Box — Creative Agency</div>
+    <h1 class="hero-headline">
+      Built for<br>artists who<br><strong>won't wait.</strong>
+    </h1>
+    <p class="hero-sub">TAB connects upcoming and underground artists with the professionals, studio space, and strategic knowledge to grow — on their terms.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#studio">Book a session</a>
+      <a class="btn-ghost" href="#services">What we offer</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-eyebrow">Who we are</div>
+    <h2 class="section-title">Talent has never<br>been the <strong>problem.</strong></h2>
+    <div class="about-grid">
+      <div>
+        <p class="about-body">TAB — The Audio Box — is an independent creative agency dedicated to empowering the next generation of artists. We bridge the gap between raw talent and real opportunity.</p>
+        <div class="about-body" style="margin-top:16px;">
+          <p>We know what it's like to have everything it takes and none of the infrastructure around you to grow. Too many talented artists stall not because of their work, but because of access — to studios, to professionals, to knowledge about how the industry actually operates.</p>
+          <p style="margin-top:16px;">TAB exists to close that gap. We offer an affordable professional studio space, a growing network of experienced creatives across every discipline, and practical education that gives artists a strategic edge — from day one.</p>
+        </div>
+      </div>
+      <div>
+        <div class="about-stats">
+          <div class="stat">
+            <div class="stat-num">£20</div>
+            <div class="stat-label">per hour studio rate</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">8+</div>
+            <div class="stat-label">services under one roof</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">23</div>
+            <div class="stat-label">day release plan booklet</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">independent & artist-first</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-eyebrow">What we offer</div>
+    <h2 class="section-title">Everything you need.<br><strong>All in one place.</strong></h2>
+    <p class="section-lead">From the first session to your biggest campaign — TAB provides the full ecosystem of support an artist needs to develop, grow, and be heard.</p>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <div class="service-title">Studio & Engineering</div>
+        <div class="service-body">Professional recording in our in-house studio at £20/hr. Work alongside experienced engineers who'll push your sound — and your knowledge — further in every session.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+        </div>
+        <div class="service-title">Videography</div>
+        <div class="service-body">Music videos, content, and promotional visuals created by videographers who understand the culture and know how to translate your artistry onto screen.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <div class="service-title">Photography</div>
+        <div class="service-body">Press shots, album artwork, campaign imagery. Professional photography that builds a visual portfolio as strong as your music.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <div class="service-title">Styling</div>
+        <div class="service-body">Your image is part of your brand. We connect you with stylists who help you build a visual identity that's authentic, cohesive, and distinctly yours.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="service-title">Social Media Management</div>
+        <div class="service-body">Consistent content, genuine community, and sustained growth across platforms. We manage your presence so you can stay focused on creating.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <div class="service-title">Ad Campaigns</div>
+        <div class="service-body">Targeted promotion built to reach the right audience. From strategy to execution, we run campaigns that put your music in front of people who will connect with it.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="service-title">Scheduling & Rollout</div>
+        <div class="service-body">Strategic release planning and calendar management. Every moment in your campaign is mapped, timed, and executed — nothing gets missed.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="service-title">Platform Distribution</div>
+        <div class="service-body">Your music placed correctly and efficiently on every major streaming platform — Spotify, Apple Music, TIDAL, and beyond. Distributed properly from day one.</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div class="service-title">Instrumentalists</div>
+        <div class="service-body">Access a network of live musicians across genres to add depth and dimension to your recordings. Collaborate with professionals who bring your vision to life.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STUDIO -->
+<section id="studio">
+  <div class="section-inner">
+    <div class="section-eyebrow">The TAB studio</div>
+    <h2 class="section-title">More than a song.<br><strong>It's an experience.</strong></h2>
+    <div class="studio-layout">
+      <div class="studio-price-block">
+        <div class="price-main">£20</div>
+        <div class="price-sub">Per hour — professional studio space</div>
+        <div class="studio-divider"></div>
+        <ul class="studio-features">
+          <li>Professional acoustic environment at an accessible price point</li>
+          <li>Experienced engineers on hand — this is where knowledge transfers</li>
+          <li>High-quality equipment with no compromise on output</li>
+          <li>A space built to develop confidence alongside craft</li>
+          <li>Flexible session lengths — book what you need</li>
+          <li>Collaborative environment open to all genres and levels</li>
+        </ul>
+        <div style="margin-top:28px;">
+          <a class="btn-primary" href="#contact">Book a session</a>
+        </div>
+      </div>
+      <div class="studio-right">
+        <p style="font-size:15px;color:var(--muted);line-height:1.8;">Our studio isn't just a room — it's where you grow. Every session is a chance to develop your craft, absorb knowledge from experienced professionals, and leave with more than just a file.</p>
+        <div class="studio-quote">
+          "Affordable, professional, and more than just a recording session. This is where experience is gained."
+        </div>
+        <p style="font-size:14px;color:var(--muted);line-height:1.7;">At £20 per hour, there's no barrier to access. Whether you're laying down your first track or refining a project ahead of release, the TAB studio gives you the environment and the expertise to do it properly.</p>
+        <div style="margin-top:32px;">
+          <a class="whatsapp-btn" href="https://wa.me/447700000000?text=Hi%20TAB%2C%20I%27d%20like%20to%20book%20a%20studio%20session." target="_blank" rel="noopener">
+            <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 1C7.729 1 1 7.729 1 16c0 2.638.686 5.117 1.887 7.271L1 31l7.979-1.857A14.945 14.945 0 0016 31c8.271 0 15-6.729 15-15S24.271 1 16 1zm6.728 19.073c-.368-.185-2.178-1.074-2.515-1.197-.337-.122-.582-.184-.827.185-.245.368-.95 1.197-1.165 1.443-.214.245-.428.276-.796.092-.368-.184-1.555-.573-2.96-1.827-1.094-.977-1.834-2.184-2.048-2.552-.214-.368-.023-.567.161-.75.165-.165.368-.43.552-.644.184-.214.245-.368.368-.613.122-.245.061-.46-.031-.644-.092-.184-.827-1.993-1.133-2.73-.298-.717-.601-.62-.827-.631-.214-.01-.46-.013-.705-.013s-.643.092-.98.46c-.337.368-1.288 1.258-1.288 3.067s1.319 3.557 1.503 3.802c.184.245 2.595 3.963 6.29 5.558.879.38 1.565.607 2.1.777.883.281 1.687.241 2.323.146.708-.106 2.178-.89 2.485-1.75.306-.859.306-1.595.214-1.75-.092-.154-.337-.245-.705-.43z"/>
+            </svg>
+            Book via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-eyebrow">TAB education series</div>
+    <h2 class="section-title">Know your move<br><strong>before you make it.</strong></h2>
+    <p class="section-lead">Our short education booklets give artists the practical knowledge to operate strategically — not just creatively. Built for the underground artist who's ready to be taken seriously.</p>
+    <div class="edu-grid">
+
+      <div class="edu-card featured">
+        <div>
+          <div class="edu-badge">Available now</div>
+          <div class="edu-num">23</div>
+          <div class="edu-title">Day Single Release Plan</div>
+          <p class="edu-body">The complete day-by-day breakdown for rolling out a single or project. Stop guessing when to post, when to pitch, and how to turn a release into sustained momentum.</p>
+          <div style="margin-top:24px;"><a class="btn-primary" href="#contact">Get the booklet</a></div>
+        </div>
+        <div>
+          <ul class="edu-steps">
+            <li><span>01</span>Pre-release strategy — building anticipation, priming your audience, and setting up your campaign before anything goes live</li>
+            <li><span>02</span>Release day playbook — a moment-by-moment guide to maximising impact on the day your music drops</li>
+            <li><span>03</span>Post-release growth — sustaining streams, converting listeners to fans, and keeping momentum beyond drop day</li>
+            <li><span>04</span>Marketing approach — ad strategies, content plays, and platform-specific tactics that actually work for independent artists</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="edu-card edu-coming">
+        <div class="edu-badge">Coming soon</div>
+        <div class="edu-title">Brand Identity for Artists</div>
+        <p class="edu-body">How to build a coherent visual and verbal identity — from your name and logo to the way you present yourself across every platform and interaction.</p>
+      </div>
+
+      <div class="edu-card edu-coming">
+        <div class="edu-badge">Coming soon</div>
+        <div class="edu-title">Getting on Playlists</div>
+        <p class="edu-body">A practical guide to editorial and algorithmic playlist placement — who to contact, how to pitch, and how to make your music playlist-ready from the start.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="section-eyebrow">Artist voices</div>
+    <h2 class="section-title">What artists<br><strong>say about TAB.</strong></h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-marks">"</div>
+        <div class="testi-quote">TAB gave me access to a proper studio and professionals I'd never have found on my own. My whole approach to releasing music changed after working with them.</div>
+        <div class="testi-author"><strong>Marcus T.</strong>Independent artist, Gloucester</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-marks">"</div>
+        <div class="testi-quote">The 23-day release plan was a game changer. I actually had a strategy for the first time. Streams were up, engagement was up — and I understood why.</div>
+        <div class="testi-author"><strong>Aliyah K.</strong>Singer-songwriter</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-marks">"</div>
+        <div class="testi-quote">£20 an hour with real engineers, real feedback, and a space where you actually develop. There's nothing else like it for independent artists at this level.</div>
+        <div class="testi-author"><strong>D-Lo</strong>Producer & MC</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-eyebrow">Get in touch</div>
+    <h2 class="section-title">Ready to<br><strong>build something real?</strong></h2>
+    <div class="contact-grid">
+      <div>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your name</label>
+              <input type="text" id="name" placeholder="Artist name or full name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input type="email" id="email" placeholder="your@email.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="service">What are you looking for?</label>
+            <select id="service">
+              <option value="">Select a service...</option>
+              <option>Studio session booking</option>
+              <option>Artist development</option>
+              <option>Videography / Photography</option>
+              <option>Social media management</option>
+              <option>Platform distribution</option>
+              <option>Ad campaigns</option>
+              <option>Education booklets</option>
+              <option>General enquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell us about yourself</label>
+            <textarea id="message" placeholder="What are you working on? Where are you in your journey?"></textarea>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn-primary">Send enquiry</button>
+            <span id="form-status" style="font-size:12px;color:var(--lime);display:none;">Message sent — we'll be in touch soon.</span>
+          </div>
+        </form>
+      </div>
+      <div class="contact-info">
+        <div>
+          <div class="contact-info-label">Location</div>
+          <div class="contact-info-value">Gloucester, UK</div>
+        </div>
+        <div>
+          <div class="contact-info-label">Email</div>
+          <div class="contact-info-value"><a href="mailto:hello@theaudiobox.co.uk">hello@theaudiobox.co.uk</a></div>
+        </div>
+        <div>
+          <div class="contact-info-label">WhatsApp</div>
+          <a class="whatsapp-btn" href="https://wa.me/447700000000?text=Hi%20TAB%2C%20I%27d%20like%20to%20find%20out%20more." target="_blank" rel="noopener">
+            <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 1C7.729 1 1 7.729 1 16c0 2.638.686 5.117 1.887 7.271L1 31l7.979-1.857A14.945 14.945 0 0016 31c8.271 0 15-6.729 15-15S24.271 1 16 1zm6.728 19.073c-.368-.185-2.178-1.074-2.515-1.197-.337-.122-.582-.184-.827.185-.245.368-.95 1.197-1.165 1.443-.214.245-.428.276-.796.092-.368-.184-1.555-.573-2.96-1.827-1.094-.977-1.834-2.184-2.048-2.552-.214-.368-.023-.567.161-.75.165-.165.368-.43.552-.644.184-.214.245-.368.368-.613.122-.245.061-.46-.031-.644-.092-.184-.827-1.993-1.133-2.73-.298-.717-.601-.62-.827-.631-.214-.01-.46-.013-.705-.013s-.643.092-.98.46c-.337.368-1.288 1.258-1.288 3.067s1.319 3.557 1.503 3.802c.184.245 2.595 3.963 6.29 5.558.879.38 1.565.607 2.1.777.883.281 1.687.241 2.323.146.708-.106 2.178-.89 2.485-1.75.306-.859.306-1.595.214-1.75-.092-.154-.337-.245-.705-.43z"/>
+            </svg>
+            Message on WhatsApp
+          </a>
+        </div>
+        <div>
+          <div class="contact-info-label">Follow TAB</div>
+          <div class="social-links">
+            <a class="social-link" href="#" target="_blank">Instagram</a>
+            <a class="social-link" href="#" target="_blank">TikTok</a>
+            <a class="social-link" href="#" target="_blank">YouTube</a>
+            <a class="social-link" href="#" target="_blank">Spotify</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">T<em>A</em>B <span style="font-weight:300;font-size:13px;letter-spacing:1px;color:var(--faint);">The Audio Box</span></div>
+  <div class="footer-copy">© 2025 TAB — The Audio Box. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#studio">Studio</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Generate waveform bars
+  const wf = document.getElementById('waveform');
+  const heights = [60,90,140,110,180,95,160,75,130,200,85,150,70,120,190,100,165,80,110,145,90,170,60,130,88,155,105,175,65,140];
+  heights.forEach((h, i) => {
+    const b = document.createElement('span');
+    b.style.height = h + 'px';
+    b.style.animationDelay = (i * 0.08) + 's';
+    b.style.animationDuration = (2 + (i % 4) * 0.3) + 's';
+    wf.appendChild(b);
+  });
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const status = document.getElementById('form-status');
+    status.style.display = 'inline';
+    e.target.reset();
+    setTimeout(() => { status.style.display = 'none'; }, 5000);
+  }
+
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.style.opacity = '1';
+        el.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.service-card, .testi-card, .edu-card, .stat, .studio-price-block').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
