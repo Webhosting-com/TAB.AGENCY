@@ -632,17 +632,17 @@
   }
   .photo-strip-item svg, .photo-strip-item img {
     width: 100%; height: 100%; object-fit: cover;
-    filter: grayscale(100%) contrast(1.1) brightness(0.85);
+    filter: brightness(1.15) contrast(1.05);
     transition: transform 0.6s ease, filter 0.4s ease;
     display: block;
   }
   .photo-strip-item:hover img {
     transform: scale(1.05);
-    filter: grayscale(100%) contrast(1.15) brightness(0.95);
+    filter: brightness(1.25) contrast(1.1);
   }
   .photo-strip-item::after {
     content: ''; position: absolute; inset: 0;
-    background: rgba(10,10,10,0.25);
+    background: rgba(0,0,0,0.0);
     pointer-events: none;
   }
 
@@ -652,7 +652,7 @@
   }
   .hero-photo svg, .hero-photo img {
     width: 100%; height: 100%; object-fit: cover;
-    filter: grayscale(100%) contrast(1.05) brightness(0.35);
+    filter: brightness(1.1) contrast(1.05);
     display: block;
   }
 
@@ -661,7 +661,7 @@
   }
   .section-photo-full svg, .section-photo-full img {
     width: 100%; height: 100%; object-fit: cover;
-    filter: grayscale(100%) contrast(1.1) brightness(0.7);
+    filter: brightness(1.1) contrast(1.0);
     display: block;
   }
   .section-photo-full-overlay {
@@ -685,14 +685,14 @@
   .photo-2col-item { overflow: hidden; position: relative; }
   .photo-2col-item svg, .photo-2col-item img {
     width: 100%; height: 100%; object-fit: cover;
-    filter: grayscale(100%) contrast(1.1) brightness(0.75);
+    filter: brightness(1.15) contrast(1.05);
     transition: transform 0.5s ease;
     display: block;
   }
   .photo-2col-item:hover img { transform: scale(1.04); }
   .photo-2col-item::after {
     content: ''; position: absolute; inset: 0;
-    background: rgba(10,10,10,0.2); pointer-events: none;
+    background: rgba(0,0,0,0.0); pointer-events: none;
   }
 
   .photo-3col {
@@ -702,14 +702,14 @@
   .photo-3col-item { overflow: hidden; position: relative; }
   .photo-3col-item svg, .photo-3col-item img {
     width: 100%; height: 100%; object-fit: cover;
-    filter: grayscale(100%) contrast(1.08) brightness(0.72);
+    filter: brightness(1.15) contrast(1.05);
     transition: transform 0.5s ease;
     display: block;
   }
   .photo-3col-item:hover img { transform: scale(1.04); }
   .photo-3col-item::after {
     content: ''; position: absolute; inset: 0;
-    background: rgba(10,10,10,0.2); pointer-events: none;
+    background: rgba(0,0,0,0.0); pointer-events: none;
   }
 
   .lime-rule {
@@ -788,71 +788,71 @@
 <section id="hero">
   <div class="hero-bg">
     <div class="hero-photo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;">
-  <rect width="1200" height="700" fill="#0a0a0a"/>
+  <rect width="1200" height="700" fill="#181818"/>
   <!-- back wall panels -->
-  <rect x="0" y="0" width="1200" height="700" fill="#111"/>
-  <rect x="0" y="0" width="400" height="700" fill="#0e0e0e"/>
-  <rect x="800" y="0" width="400" height="700" fill="#0e0e0e"/>
+  <rect x="0" y="0" width="1200" height="700" fill="#282828"/>
+  <rect x="0" y="0" width="400" height="700" fill="#3e3e3e"/>
+  <rect x="800" y="0" width="400" height="700" fill="#3e3e3e"/>
   <!-- acoustic panels -->
-  <rect x="30" y="40" width="80" height="140" rx="4" fill="#1a1a1a" stroke="#222" stroke-width="1"/>
-  <rect x="30" y="200" width="80" height="140" rx="4" fill="#1a1a1a" stroke="#222" stroke-width="1"/>
-  <rect x="30" y="360" width="80" height="140" rx="4" fill="#1a1a1a" stroke="#222" stroke-width="1"/>
-  <rect x="30" y="520" width="80" height="140" rx="4" fill="#1a1a1a" stroke="#222" stroke-width="1"/>
-  <rect x="1090" y="40" width="80" height="140" rx="4" fill="#1a1a1a" stroke="#222" stroke-width="1"/>
-  <rect x="1090" y="200" width="80" height="140" rx="4" fill="#1a1a1a" stroke="#222" stroke-width="1"/>
-  <rect x="1090" y="360" width="80" height="140" rx="4" fill="#1a1a1a" stroke="#222" stroke-width="1"/>
-  <rect x="1090" y="520" width="80" height="140" rx="4" fill="#1a1a1a" stroke="#222" stroke-width="1"/>
+  <rect x="30" y="40" width="80" height="140" rx="4" fill="#1a1a1a" stroke="#484848" stroke-width="1"/>
+  <rect x="30" y="200" width="80" height="140" rx="4" fill="#1a1a1a" stroke="#484848" stroke-width="1"/>
+  <rect x="30" y="360" width="80" height="140" rx="4" fill="#1a1a1a" stroke="#484848" stroke-width="1"/>
+  <rect x="30" y="520" width="80" height="140" rx="4" fill="#1a1a1a" stroke="#484848" stroke-width="1"/>
+  <rect x="1090" y="40" width="80" height="140" rx="4" fill="#1a1a1a" stroke="#484848" stroke-width="1"/>
+  <rect x="1090" y="200" width="80" height="140" rx="4" fill="#1a1a1a" stroke="#484848" stroke-width="1"/>
+  <rect x="1090" y="360" width="80" height="140" rx="4" fill="#1a1a1a" stroke="#484848" stroke-width="1"/>
+  <rect x="1090" y="520" width="80" height="140" rx="4" fill="#1a1a1a" stroke="#484848" stroke-width="1"/>
   <!-- mixing desk surface -->
-  <rect x="200" y="480" width="800" height="220" rx="8" fill="#141414" stroke="#1e1e1e" stroke-width="1"/>
-  <rect x="220" y="460" width="760" height="30" rx="4" fill="#1a1a1a"/>
+  <rect x="200" y="480" width="800" height="220" rx="8" fill="#141414" stroke="#444" stroke-width="1"/>
+  <rect x="220" y="460" width="760" height="30" rx="4" fill="#383838"/>
   <!-- faders -->
-  <rect x="260" y="490" width="8" height="80" rx="2" fill="#222"/>
-  <rect x="300" y="490" width="8" height="80" rx="2" fill="#222"/>
-  <rect x="340" y="490" width="8" height="80" rx="2" fill="#222"/>
-  <rect x="380" y="490" width="8" height="80" rx="2" fill="#222"/>
-  <rect x="420" y="490" width="8" height="80" rx="2" fill="#222"/>
-  <rect x="460" y="490" width="8" height="80" rx="2" fill="#222"/>
-  <rect x="500" y="490" width="8" height="80" rx="2" fill="#222"/>
-  <rect x="540" y="490" width="8" height="80" rx="2" fill="#222"/>
-  <rect x="580" y="490" width="8" height="80" rx="2" fill="#222"/>
-  <rect x="620" y="490" width="8" height="80" rx="2" fill="#222"/>
-  <rect x="660" y="490" width="8" height="80" rx="2" fill="#222"/>
-  <rect x="700" y="490" width="8" height="80" rx="2" fill="#222"/>
-  <rect x="740" y="490" width="8" height="80" rx="2" fill="#222"/>
-  <rect x="780" y="490" width="8" height="80" rx="2" fill="#222"/>
-  <rect x="820" y="490" width="8" height="80" rx="2" fill="#222"/>
-  <rect x="860" y="490" width="8" height="80" rx="2" fill="#222"/>
-  <rect x="900" y="490" width="8" height="80" rx="2" fill="#222"/>
+  <rect x="260" y="490" width="8" height="80" rx="2" fill="#444"/>
+  <rect x="300" y="490" width="8" height="80" rx="2" fill="#444"/>
+  <rect x="340" y="490" width="8" height="80" rx="2" fill="#444"/>
+  <rect x="380" y="490" width="8" height="80" rx="2" fill="#444"/>
+  <rect x="420" y="490" width="8" height="80" rx="2" fill="#444"/>
+  <rect x="460" y="490" width="8" height="80" rx="2" fill="#444"/>
+  <rect x="500" y="490" width="8" height="80" rx="2" fill="#444"/>
+  <rect x="540" y="490" width="8" height="80" rx="2" fill="#444"/>
+  <rect x="580" y="490" width="8" height="80" rx="2" fill="#444"/>
+  <rect x="620" y="490" width="8" height="80" rx="2" fill="#444"/>
+  <rect x="660" y="490" width="8" height="80" rx="2" fill="#444"/>
+  <rect x="700" y="490" width="8" height="80" rx="2" fill="#444"/>
+  <rect x="740" y="490" width="8" height="80" rx="2" fill="#444"/>
+  <rect x="780" y="490" width="8" height="80" rx="2" fill="#444"/>
+  <rect x="820" y="490" width="8" height="80" rx="2" fill="#444"/>
+  <rect x="860" y="490" width="8" height="80" rx="2" fill="#444"/>
+  <rect x="900" y="490" width="8" height="80" rx="2" fill="#444"/>
   <!-- fader knobs -->
-  <rect x="256" y="530" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#333" stroke-width="0.5"/>
-  <rect x="296" y="510" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#333" stroke-width="0.5"/>
-  <rect x="336" y="545" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#333" stroke-width="0.5"/>
-  <rect x="376" y="520" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#333" stroke-width="0.5"/>
-  <rect x="416" y="535" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#333" stroke-width="0.5"/>
-  <rect x="456" y="510" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#333" stroke-width="0.5"/>
-  <rect x="496" y="550" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#333" stroke-width="0.5"/>
-  <rect x="536" y="525" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#333" stroke-width="0.5"/>
-  <rect x="576" y="540" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#333" stroke-width="0.5"/>
-  <rect x="616" y="515" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#333" stroke-width="0.5"/>
-  <rect x="656" y="530" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#333" stroke-width="0.5"/>
-  <rect x="696" y="505" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#333" stroke-width="0.5"/>
-  <rect x="736" y="545" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#333" stroke-width="0.5"/>
-  <rect x="776" y="520" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#333" stroke-width="0.5"/>
-  <rect x="816" y="535" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#333" stroke-width="0.5"/>
-  <rect x="856" y="510" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#333" stroke-width="0.5"/>
-  <rect x="896" y="548" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#333" stroke-width="0.5"/>
+  <rect x="256" y="530" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#585858" stroke-width="0.5"/>
+  <rect x="296" y="510" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#585858" stroke-width="0.5"/>
+  <rect x="336" y="545" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#585858" stroke-width="0.5"/>
+  <rect x="376" y="520" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#585858" stroke-width="0.5"/>
+  <rect x="416" y="535" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#585858" stroke-width="0.5"/>
+  <rect x="456" y="510" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#585858" stroke-width="0.5"/>
+  <rect x="496" y="550" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#585858" stroke-width="0.5"/>
+  <rect x="536" y="525" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#585858" stroke-width="0.5"/>
+  <rect x="576" y="540" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#585858" stroke-width="0.5"/>
+  <rect x="616" y="515" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#585858" stroke-width="0.5"/>
+  <rect x="656" y="530" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#585858" stroke-width="0.5"/>
+  <rect x="696" y="505" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#585858" stroke-width="0.5"/>
+  <rect x="736" y="545" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#585858" stroke-width="0.5"/>
+  <rect x="776" y="520" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#585858" stroke-width="0.5"/>
+  <rect x="816" y="535" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#585858" stroke-width="0.5"/>
+  <rect x="856" y="510" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#585858" stroke-width="0.5"/>
+  <rect x="896" y="548" width="16" height="10" rx="2" fill="#2a2a2a" stroke="#585858" stroke-width="0.5"/>
   <!-- monitor screens -->
-  <rect x="420" y="340" width="360" height="120" rx="4" fill="#0d0d0d" stroke="#1e1e1e" stroke-width="1"/>
+  <rect x="420" y="340" width="360" height="120" rx="4" fill="#0d0d0d" stroke="#444" stroke-width="1"/>
   <!-- waveform on screen -->
   <polyline points="430,400 450,380 470,415 490,370 510,405 530,378 550,398 570,372 590,408 610,375 630,400 650,370 670,405 680,400 690,385 710,400 730,395 750,382 760,400" fill="none" stroke="#C8F135" stroke-width="1.5" opacity="0.6"/>
   <!-- studio glass reflection -->
-  <rect x="420" y="200" width="360" height="200" rx="2" fill="#0d0d0d" stroke="#1e1e1e" stroke-width="1" opacity="0.7"/>
+  <rect x="420" y="200" width="360" height="200" rx="2" fill="#0d0d0d" stroke="#444" stroke-width="1" opacity="0.7"/>
   <!-- person silhouette through glass -->
-  <ellipse cx="600" cy="250" rx="18" ry="22" fill="#1a1a1a"/>
-  <rect x="582" y="270" width="36" height="50" rx="4" fill="#1a1a1a"/>
+  <ellipse cx="600" cy="250" rx="18" ry="22" fill="#383838"/>
+  <rect x="582" y="270" width="36" height="50" rx="4" fill="#383838"/>
   <!-- microphone stand in booth -->
-  <line x1="600" y1="200" x2="600" y2="160" stroke="#1e1e1e" stroke-width="2"/>
-  <ellipse cx="600" cy="158" rx="12" ry="18" fill="none" stroke="#222" stroke-width="1.5"/>
+  <line x1="600" y1="200" x2="600" y2="160" stroke="#444" stroke-width="2"/>
+  <ellipse cx="600" cy="158" rx="12" ry="18" fill="none" stroke="#484848" stroke-width="1.5"/>
   <!-- ambient glow -->
   <radialGradient id="hg" cx="50%" cy="70%" r="60%">
     <stop offset="0%" stop-color="#C8F135" stop-opacity="0.04"/>
@@ -886,20 +886,20 @@
 <div class="photo-strip">
   <div class="photo-strip-item">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;">
-  <rect width="400" height="300" fill="#111"/>
-  <rect x="178" y="60" width="44" height="130" rx="22" fill="#1c1c1c" stroke="#2a2a2a" stroke-width="1.5"/>
-  <line x1="178" y1="90" x2="222" y2="90" stroke="#333" stroke-width="0.8"/>
-  <line x1="178" y1="100" x2="222" y2="100" stroke="#333" stroke-width="0.8"/>
-  <line x1="178" y1="110" x2="222" y2="110" stroke="#333" stroke-width="0.8"/>
-  <line x1="178" y1="120" x2="222" y2="120" stroke="#333" stroke-width="0.8"/>
-  <line x1="178" y1="130" x2="222" y2="130" stroke="#333" stroke-width="0.8"/>
-  <line x1="178" y1="140" x2="222" y2="140" stroke="#333" stroke-width="0.8"/>
-  <line x1="178" y1="150" x2="222" y2="150" stroke="#333" stroke-width="0.8"/>
-  <line x1="200" y1="190" x2="200" y2="290" stroke="#1e1e1e" stroke-width="3"/>
-  <line x1="160" y1="290" x2="240" y2="290" stroke="#1e1e1e" stroke-width="3"/>
-  <circle cx="155" cy="115" r="32" fill="none" stroke="#222" stroke-width="1.5"/>
-  <circle cx="155" cy="115" r="28" fill="none" stroke="#1e1e1e" stroke-width="0.8"/>
-  <line x1="155" y1="83" x2="178" y2="90" stroke="#1e1e1e" stroke-width="1.5"/>
+  <rect width="400" height="300" fill="#282828"/>
+  <rect x="178" y="60" width="44" height="130" rx="22" fill="#1c1c1c" stroke="#525252" stroke-width="1.5"/>
+  <line x1="178" y1="90" x2="222" y2="90" stroke="#585858" stroke-width="0.8"/>
+  <line x1="178" y1="100" x2="222" y2="100" stroke="#585858" stroke-width="0.8"/>
+  <line x1="178" y1="110" x2="222" y2="110" stroke="#585858" stroke-width="0.8"/>
+  <line x1="178" y1="120" x2="222" y2="120" stroke="#585858" stroke-width="0.8"/>
+  <line x1="178" y1="130" x2="222" y2="130" stroke="#585858" stroke-width="0.8"/>
+  <line x1="178" y1="140" x2="222" y2="140" stroke="#585858" stroke-width="0.8"/>
+  <line x1="178" y1="150" x2="222" y2="150" stroke="#585858" stroke-width="0.8"/>
+  <line x1="200" y1="190" x2="200" y2="290" stroke="#444" stroke-width="3"/>
+  <line x1="160" y1="290" x2="240" y2="290" stroke="#444" stroke-width="3"/>
+  <circle cx="155" cy="115" r="32" fill="none" stroke="#484848" stroke-width="1.5"/>
+  <circle cx="155" cy="115" r="28" fill="none" stroke="#444" stroke-width="0.8"/>
+  <line x1="155" y1="83" x2="178" y2="90" stroke="#444" stroke-width="1.5"/>
   <radialGradient id="mg2" cx="50%" cy="40%" r="50%">
     <stop offset="0%" stop-color="#fff" stop-opacity="0.06"/>
     <stop offset="100%" stop-color="#000" stop-opacity="0"/>
@@ -909,49 +909,49 @@
   </div>
   <div class="photo-strip-item">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;">
-  <rect width="400" height="300" fill="#0e0e0e"/>
+  <rect width="400" height="300" fill="#3e3e3e"/>
   <!-- desk -->
-  <rect x="0" y="200" width="400" height="100" fill="#141414"/>
-  <rect x="0" y="198" width="400" height="6" fill="#1a1a1a"/>
+  <rect x="0" y="200" width="400" height="100" fill="#2e2e2e"/>
+  <rect x="0" y="198" width="400" height="6" fill="#383838"/>
   <!-- monitors left and right -->
-  <rect x="20" y="130" width="90" height="70" rx="3" fill="#111" stroke="#1e1e1e" stroke-width="1"/>
-  <rect x="26" y="136" width="78" height="58" rx="2" fill="#0a0a0a"/>
-  <rect x="290" y="130" width="90" height="70" rx="3" fill="#111" stroke="#1e1e1e" stroke-width="1"/>
-  <rect x="296" y="136" width="78" height="58" rx="2" fill="#0a0a0a"/>
+  <rect x="20" y="130" width="90" height="70" rx="3" fill="#111" stroke="#444" stroke-width="1"/>
+  <rect x="26" y="136" width="78" height="58" rx="2" fill="#181818"/>
+  <rect x="290" y="130" width="90" height="70" rx="3" fill="#111" stroke="#444" stroke-width="1"/>
+  <rect x="296" y="136" width="78" height="58" rx="2" fill="#181818"/>
   <!-- center screen -->
-  <rect x="130" y="100" width="140" height="100" rx="3" fill="#0d0d0d" stroke="#1e1e1e" stroke-width="1"/>
+  <rect x="130" y="100" width="140" height="100" rx="3" fill="#0d0d0d" stroke="#444" stroke-width="1"/>
   <polyline points="135,150 148,135 161,155 174,128 187,148 200,132 213,150 226,138 239,152 252,130 260,150 265,145" fill="none" stroke="#C8F135" stroke-width="1.5" opacity="0.7"/>
   <!-- mixer on desk -->
-  <rect x="80" y="210" width="240" height="60" rx="3" fill="#161616" stroke="#1e1e1e" stroke-width="1"/>
+  <rect x="80" y="210" width="240" height="60" rx="3" fill="#161616" stroke="#444" stroke-width="1"/>
   <!-- faders -->
-  <rect x="95" y="220" width="5" height="35" rx="1" fill="#1e1e1e"/>
-  <rect x="115" y="220" width="5" height="35" rx="1" fill="#1e1e1e"/>
-  <rect x="135" y="220" width="5" height="35" rx="1" fill="#1e1e1e"/>
-  <rect x="155" y="220" width="5" height="35" rx="1" fill="#1e1e1e"/>
-  <rect x="175" y="220" width="5" height="35" rx="1" fill="#1e1e1e"/>
-  <rect x="195" y="220" width="5" height="35" rx="1" fill="#1e1e1e"/>
-  <rect x="215" y="220" width="5" height="35" rx="1" fill="#1e1e1e"/>
-  <rect x="235" y="220" width="5" height="35" rx="1" fill="#1e1e1e"/>
-  <rect x="255" y="220" width="5" height="35" rx="1" fill="#1e1e1e"/>
-  <rect x="275" y="220" width="5" height="35" rx="1" fill="#1e1e1e"/>
+  <rect x="95" y="220" width="5" height="35" rx="1" fill="#3e3e3e"/>
+  <rect x="115" y="220" width="5" height="35" rx="1" fill="#3e3e3e"/>
+  <rect x="135" y="220" width="5" height="35" rx="1" fill="#3e3e3e"/>
+  <rect x="155" y="220" width="5" height="35" rx="1" fill="#3e3e3e"/>
+  <rect x="175" y="220" width="5" height="35" rx="1" fill="#3e3e3e"/>
+  <rect x="195" y="220" width="5" height="35" rx="1" fill="#3e3e3e"/>
+  <rect x="215" y="220" width="5" height="35" rx="1" fill="#3e3e3e"/>
+  <rect x="235" y="220" width="5" height="35" rx="1" fill="#3e3e3e"/>
+  <rect x="255" y="220" width="5" height="35" rx="1" fill="#3e3e3e"/>
+  <rect x="275" y="220" width="5" height="35" rx="1" fill="#3e3e3e"/>
   <!-- fader caps -->
-  <rect x="92" y="235" width="11" height="7" rx="1" fill="#252525"/>
-  <rect x="112" y="228" width="11" height="7" rx="1" fill="#252525"/>
-  <rect x="132" y="242" width="11" height="7" rx="1" fill="#252525"/>
-  <rect x="152" y="232" width="11" height="7" rx="1" fill="#252525"/>
-  <rect x="172" y="238" width="11" height="7" rx="1" fill="#252525"/>
-  <rect x="192" y="226" width="11" height="7" rx="1" fill="#252525"/>
-  <rect x="212" y="244" width="11" height="7" rx="1" fill="#252525"/>
-  <rect x="232" y="234" width="11" height="7" rx="1" fill="#252525"/>
-  <rect x="252" y="240" width="11" height="7" rx="1" fill="#252525"/>
-  <rect x="272" y="229" width="11" height="7" rx="1" fill="#252525"/>
+  <rect x="92" y="235" width="11" height="7" rx="1" fill="#484848"/>
+  <rect x="112" y="228" width="11" height="7" rx="1" fill="#484848"/>
+  <rect x="132" y="242" width="11" height="7" rx="1" fill="#484848"/>
+  <rect x="152" y="232" width="11" height="7" rx="1" fill="#484848"/>
+  <rect x="172" y="238" width="11" height="7" rx="1" fill="#484848"/>
+  <rect x="192" y="226" width="11" height="7" rx="1" fill="#484848"/>
+  <rect x="212" y="244" width="11" height="7" rx="1" fill="#484848"/>
+  <rect x="232" y="234" width="11" height="7" rx="1" fill="#484848"/>
+  <rect x="252" y="240" width="11" height="7" rx="1" fill="#484848"/>
+  <rect x="272" y="229" width="11" height="7" rx="1" fill="#484848"/>
   <!-- person silhouette -->
-  <ellipse cx="200" cy="65" rx="22" ry="25" fill="#171717"/>
-  <path d="M165,198 Q165,130 178,120 Q190,112 200,112 Q210,112 222,120 Q235,130 235,198 Z" fill="#171717"/>
+  <ellipse cx="200" cy="65" rx="22" ry="25" fill="#323232"/>
+  <path d="M165,198 Q165,130 178,120 Q190,112 200,112 Q210,112 222,120 Q235,130 235,198 Z" fill="#323232"/>
   <!-- headphones -->
-  <path d="M178,55 Q178,35 200,35 Q222,35 222,55" fill="none" stroke="#1e1e1e" stroke-width="4"/>
-  <rect x="172" y="52" width="10" height="16" rx="5" fill="#1e1e1e"/>
-  <rect x="218" y="52" width="10" height="16" rx="5" fill="#1e1e1e"/>
+  <path d="M178,55 Q178,35 200,35 Q222,35 222,55" fill="none" stroke="#444" stroke-width="4"/>
+  <rect x="172" y="52" width="10" height="16" rx="5" fill="#3e3e3e"/>
+  <rect x="218" y="52" width="10" height="16" rx="5" fill="#3e3e3e"/>
   <!-- glow -->
   <radialGradient id="sg" cx="50%" cy="50%" r="50%">
     <stop offset="0%" stop-color="#fff" stop-opacity="0.04"/>
@@ -962,43 +962,43 @@
   </div>
   <div class="photo-strip-item">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;">
-  <rect width="400" height="300" fill="#0a0a0a"/>
+  <rect width="400" height="300" fill="#181818"/>
   <!-- stage floor -->
-  <rect x="0" y="230" width="400" height="70" fill="#111"/>
+  <rect x="0" y="230" width="400" height="70" fill="#282828"/>
   <!-- stage light beams -->
   <polygon points="60,0 40,230 80,230" fill="#fff" opacity="0.025"/>
   <polygon points="160,0 130,230 190,230" fill="#fff" opacity="0.03"/>
   <polygon points="240,0 210,230 270,230" fill="#fff" opacity="0.03"/>
   <polygon points="340,0 310,230 370,230" fill="#fff" opacity="0.025"/>
   <!-- rigging bars -->
-  <rect x="0" y="20" width="400" height="6" fill="#161616"/>
-  <rect x="0" y="50" width="400" height="4" fill="#141414"/>
+  <rect x="0" y="20" width="400" height="6" fill="#303030"/>
+  <rect x="0" y="50" width="400" height="4" fill="#2e2e2e"/>
   <!-- lights on rig -->
-  <circle cx="60" cy="20" r="8" fill="#1e1e1e" stroke="#222" stroke-width="1"/>
-  <circle cx="160" cy="20" r="8" fill="#1e1e1e" stroke="#222" stroke-width="1"/>
-  <circle cx="240" cy="20" r="8" fill="#1e1e1e" stroke="#222" stroke-width="1"/>
-  <circle cx="340" cy="20" r="8" fill="#1e1e1e" stroke="#222" stroke-width="1"/>
+  <circle cx="60" cy="20" r="8" fill="#1e1e1e" stroke="#484848" stroke-width="1"/>
+  <circle cx="160" cy="20" r="8" fill="#1e1e1e" stroke="#484848" stroke-width="1"/>
+  <circle cx="240" cy="20" r="8" fill="#1e1e1e" stroke="#484848" stroke-width="1"/>
+  <circle cx="340" cy="20" r="8" fill="#1e1e1e" stroke="#484848" stroke-width="1"/>
   <!-- performer silhouette centre -->
-  <ellipse cx="200" cy="148" rx="16" ry="18" fill="#1a1a1a"/>
-  <path d="M184,260 Q182,195 186,180 Q193,165 200,165 Q207,165 214,180 Q218,195 216,260 Z" fill="#1a1a1a"/>
+  <ellipse cx="200" cy="148" rx="16" ry="18" fill="#383838"/>
+  <path d="M184,260 Q182,195 186,180 Q193,165 200,165 Q207,165 214,180 Q218,195 216,260 Z" fill="#383838"/>
   <!-- arms raised -->
-  <line x1="184" y1="195" x2="155" y2="170" stroke="#1a1a1a" stroke-width="8" stroke-linecap="round"/>
-  <line x1="216" y1="195" x2="246" y2="168" stroke="#1a1a1a" stroke-width="8" stroke-linecap="round"/>
+  <line x1="184" y1="195" x2="155" y2="170" stroke="#3a3a3a" stroke-width="8" stroke-linecap="round"/>
+  <line x1="216" y1="195" x2="246" y2="168" stroke="#3a3a3a" stroke-width="8" stroke-linecap="round"/>
   <!-- mic in hand -->
-  <line x1="246" y1="168" x2="258" y2="156" stroke="#222" stroke-width="3" stroke-linecap="round"/>
-  <rect x="254" y="148" width="8" height="14" rx="4" fill="#222"/>
+  <line x1="246" y1="168" x2="258" y2="156" stroke="#484848" stroke-width="3" stroke-linecap="round"/>
+  <rect x="254" y="148" width="8" height="14" rx="4" fill="#444"/>
   <!-- crowd silhouettes -->
-  <ellipse cx="50" cy="255" rx="18" ry="16" fill="#141414"/>
-  <ellipse cx="90" cy="248" rx="16" ry="18" fill="#141414"/>
-  <ellipse cx="130" cy="255" rx="17" ry="15" fill="#141414"/>
-  <ellipse cx="270" cy="255" rx="17" ry="15" fill="#141414"/>
-  <ellipse cx="310" cy="248" rx="16" ry="18" fill="#141414"/>
-  <ellipse cx="350" cy="255" rx="18" ry="16" fill="#141414"/>
+  <ellipse cx="50" cy="255" rx="18" ry="16" fill="#2e2e2e"/>
+  <ellipse cx="90" cy="248" rx="16" ry="18" fill="#2e2e2e"/>
+  <ellipse cx="130" cy="255" rx="17" ry="15" fill="#2e2e2e"/>
+  <ellipse cx="270" cy="255" rx="17" ry="15" fill="#2e2e2e"/>
+  <ellipse cx="310" cy="248" rx="16" ry="18" fill="#2e2e2e"/>
+  <ellipse cx="350" cy="255" rx="18" ry="16" fill="#2e2e2e"/>
   <!-- raised hands crowd -->
-  <line x1="85" y1="240" x2="78" y2="225" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
-  <line x1="310" y1="240" x2="318" y2="223" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
-  <line x1="130" y1="248" x2="122" y2="232" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
-  <line x1="270" y1="248" x2="279" y2="231" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+  <line x1="85" y1="240" x2="78" y2="225" stroke="#303030" stroke-width="5" stroke-linecap="round"/>
+  <line x1="310" y1="240" x2="318" y2="223" stroke="#303030" stroke-width="5" stroke-linecap="round"/>
+  <line x1="130" y1="248" x2="122" y2="232" stroke="#303030" stroke-width="5" stroke-linecap="round"/>
+  <line x1="270" y1="248" x2="279" y2="231" stroke="#303030" stroke-width="5" stroke-linecap="round"/>
   <!-- glow from stage -->
   <radialGradient id="lg" cx="50%" cy="80%" r="50%">
     <stop offset="0%" stop-color="#fff" stop-opacity="0.08"/>
@@ -1009,43 +1009,43 @@
   </div>
   <div class="photo-strip-item">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;">
-  <rect width="400" height="300" fill="#0d0d0d"/>
+  <rect width="400" height="300" fill="#3c3c3c"/>
   <!-- crowd rows -->
   <!-- row back -->
-  <ellipse cx="30" cy="220" rx="22" ry="20" fill="#141414"/>
-  <ellipse cx="75" cy="215" rx="20" ry="22" fill="#141414"/>
-  <ellipse cx="118" cy="220" rx="21" ry="19" fill="#141414"/>
-  <ellipse cx="162" cy="213" rx="20" ry="22" fill="#141414"/>
-  <ellipse cx="205" cy="219" rx="22" ry="20" fill="#141414"/>
-  <ellipse cx="248" cy="213" rx="20" ry="22" fill="#141414"/>
-  <ellipse cx="292" cy="220" rx="21" ry="19" fill="#141414"/>
-  <ellipse cx="336" cy="215" rx="20" ry="22" fill="#141414"/>
-  <ellipse cx="378" cy="220" rx="22" ry="20" fill="#141414"/>
+  <ellipse cx="30" cy="220" rx="22" ry="20" fill="#2e2e2e"/>
+  <ellipse cx="75" cy="215" rx="20" ry="22" fill="#2e2e2e"/>
+  <ellipse cx="118" cy="220" rx="21" ry="19" fill="#2e2e2e"/>
+  <ellipse cx="162" cy="213" rx="20" ry="22" fill="#2e2e2e"/>
+  <ellipse cx="205" cy="219" rx="22" ry="20" fill="#2e2e2e"/>
+  <ellipse cx="248" cy="213" rx="20" ry="22" fill="#2e2e2e"/>
+  <ellipse cx="292" cy="220" rx="21" ry="19" fill="#2e2e2e"/>
+  <ellipse cx="336" cy="215" rx="20" ry="22" fill="#2e2e2e"/>
+  <ellipse cx="378" cy="220" rx="22" ry="20" fill="#2e2e2e"/>
   <!-- row mid -->
-  <ellipse cx="20" cy="258" rx="22" ry="20" fill="#161616"/>
-  <ellipse cx="65" cy="250" rx="22" ry="24" fill="#161616"/>
-  <ellipse cx="108" cy="258" rx="21" ry="20" fill="#161616"/>
-  <ellipse cx="150" cy="249" rx="22" ry="24" fill="#161616"/>
-  <ellipse cx="195" cy="258" rx="22" ry="20" fill="#161616"/>
-  <ellipse cx="238" cy="249" rx="22" ry="24" fill="#161616"/>
-  <ellipse cx="280" cy="258" rx="21" ry="20" fill="#161616"/>
-  <ellipse cx="324" cy="250" rx="22" ry="24" fill="#161616"/>
-  <ellipse cx="368" cy="258" rx="22" ry="20" fill="#161616"/>
+  <ellipse cx="20" cy="258" rx="22" ry="20" fill="#303030"/>
+  <ellipse cx="65" cy="250" rx="22" ry="24" fill="#303030"/>
+  <ellipse cx="108" cy="258" rx="21" ry="20" fill="#303030"/>
+  <ellipse cx="150" cy="249" rx="22" ry="24" fill="#303030"/>
+  <ellipse cx="195" cy="258" rx="22" ry="20" fill="#303030"/>
+  <ellipse cx="238" cy="249" rx="22" ry="24" fill="#303030"/>
+  <ellipse cx="280" cy="258" rx="21" ry="20" fill="#303030"/>
+  <ellipse cx="324" cy="250" rx="22" ry="24" fill="#303030"/>
+  <ellipse cx="368" cy="258" rx="22" ry="20" fill="#303030"/>
   <!-- phones raised -->
   <rect x="142" y="228" width="10" height="16" rx="2" fill="#1e1e1e" stroke="#252525" stroke-width="0.5"/>
   <rect x="285" y="225" width="10" height="16" rx="2" fill="#1e1e1e" stroke="#252525" stroke-width="0.5"/>
   <rect x="58" y="230" width="10" height="16" rx="2" fill="#1e1e1e" stroke="#252525" stroke-width="0.5"/>
   <!-- stage glow at top -->
-  <rect x="0" y="0" width="400" height="150" fill="#0a0a0a"/>
+  <rect x="0" y="0" width="400" height="150" fill="#181818"/>
   <radialGradient id="cg" cx="50%" cy="0%" r="70%">
     <stop offset="0%" stop-color="#fff" stop-opacity="0.12"/>
     <stop offset="100%" stop-color="#000" stop-opacity="0"/>
   </radialGradient>
   <rect width="400" height="300" fill="url(#cg)"/>
   <!-- raised arms -->
-  <line x1="65" y1="242" x2="55" y2="222" stroke="#161616" stroke-width="6" stroke-linecap="round"/>
-  <line x1="195" y1="248" x2="185" y2="226" stroke="#161616" stroke-width="6" stroke-linecap="round"/>
-  <line x1="325" y1="242" x2="338" y2="222" stroke="#161616" stroke-width="6" stroke-linecap="round"/>
+  <line x1="65" y1="242" x2="55" y2="222" stroke="#343434" stroke-width="6" stroke-linecap="round"/>
+  <line x1="195" y1="248" x2="185" y2="226" stroke="#343434" stroke-width="6" stroke-linecap="round"/>
+  <line x1="325" y1="242" x2="338" y2="222" stroke="#343434" stroke-width="6" stroke-linecap="round"/>
 </svg>
   </div>
 </div>
@@ -1092,30 +1092,30 @@
 <!-- PHOTO QUOTE BREAK -->
 <div class="section-photo-full">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;">
-  <rect width="1200" height="420" fill="#0e0e0e"/>
+  <rect width="1200" height="420" fill="#3e3e3e"/>
   <!-- cables and desk -->
-  <rect x="0" y="280" width="1200" height="140" fill="#111"/>
+  <rect x="0" y="280" width="1200" height="140" fill="#282828"/>
   <!-- desk surface -->
-  <rect x="100" y="260" width="1000" height="20" rx="2" fill="#161616"/>
+  <rect x="100" y="260" width="1000" height="20" rx="2" fill="#303030"/>
   <!-- cable spaghetti -->
-  <path d="M200,280 Q250,310 280,280 Q310,250 350,280 Q390,310 420,285" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
-  <path d="M500,280 Q540,305 570,280 Q600,255 640,278" fill="none" stroke="#1a1a1a" stroke-width="2"/>
-  <path d="M700,280 Q750,300 780,280 Q810,260 850,278" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+  <path d="M200,280 Q250,310 280,280 Q310,250 350,280 Q390,310 420,285" fill="none" stroke="#3a3a3a" stroke-width="2.5"/>
+  <path d="M500,280 Q540,305 570,280 Q600,255 640,278" fill="none" stroke="#3a3a3a" stroke-width="2"/>
+  <path d="M700,280 Q750,300 780,280 Q810,260 850,278" fill="none" stroke="#3a3a3a" stroke-width="2.5"/>
   <!-- screens on wall -->
-  <rect x="200" y="80" width="220" height="140" rx="4" fill="#0d0d0d" stroke="#1a1a1a" stroke-width="1"/>
+  <rect x="200" y="80" width="220" height="140" rx="4" fill="#0d0d0d" stroke="#3a3a3a" stroke-width="1"/>
   <polyline points="210,150 230,120 250,160 270,110 290,148 310,118 330,150 340,140 350,155 360,130 370,150 380,145 390,155 405,148 415,155" fill="none" stroke="#C8F135" stroke-width="1.5" opacity="0.5"/>
-  <rect x="780" y="80" width="220" height="140" rx="4" fill="#0d0d0d" stroke="#1a1a1a" stroke-width="1"/>
-  <rect x="480" y="60" width="240" height="160" rx="4" fill="#0d0d0d" stroke="#1a1a1a" stroke-width="1"/>
+  <rect x="780" y="80" width="220" height="140" rx="4" fill="#0d0d0d" stroke="#3a3a3a" stroke-width="1"/>
+  <rect x="480" y="60" width="240" height="160" rx="4" fill="#0d0d0d" stroke="#3a3a3a" stroke-width="1"/>
   <!-- outboard gear rack -->
-  <rect x="1050" y="100" width="100" height="200" rx="2" fill="#111" stroke="#1a1a1a" stroke-width="1"/>
-  <rect x="1055" y="110" width="90" height="20" rx="1" fill="#141414" stroke="#1e1e1e" stroke-width="0.5"/>
-  <rect x="1055" y="138" width="90" height="20" rx="1" fill="#141414" stroke="#1e1e1e" stroke-width="0.5"/>
-  <rect x="1055" y="166" width="90" height="20" rx="1" fill="#141414" stroke="#1e1e1e" stroke-width="0.5"/>
-  <rect x="1055" y="194" width="90" height="20" rx="1" fill="#141414" stroke="#1e1e1e" stroke-width="0.5"/>
-  <rect x="1055" y="222" width="90" height="20" rx="1" fill="#141414" stroke="#1e1e1e" stroke-width="0.5"/>
+  <rect x="1050" y="100" width="100" height="200" rx="2" fill="#111" stroke="#3a3a3a" stroke-width="1"/>
+  <rect x="1055" y="110" width="90" height="20" rx="1" fill="#141414" stroke="#444" stroke-width="0.5"/>
+  <rect x="1055" y="138" width="90" height="20" rx="1" fill="#141414" stroke="#444" stroke-width="0.5"/>
+  <rect x="1055" y="166" width="90" height="20" rx="1" fill="#141414" stroke="#444" stroke-width="0.5"/>
+  <rect x="1055" y="194" width="90" height="20" rx="1" fill="#141414" stroke="#444" stroke-width="0.5"/>
+  <rect x="1055" y="222" width="90" height="20" rx="1" fill="#141414" stroke="#444" stroke-width="0.5"/>
   <!-- person silhouette -->
-  <ellipse cx="600" cy="185" rx="20" ry="22" fill="#151515"/>
-  <rect x="578" y="205" width="44" height="70" rx="4" fill="#151515"/>
+  <ellipse cx="600" cy="185" rx="20" ry="22" fill="#2c2c2c"/>
+  <rect x="578" y="205" width="44" height="70" rx="4" fill="#2c2c2c"/>
   <!-- overlay for quote readability -->
   <linearGradient id="qg1" x1="0%" y1="0%" x2="100%" y2="0%">
     <stop offset="0%" stop-color="#0a0a0a" stop-opacity="0.92"/>
@@ -1219,54 +1219,54 @@
 <div class="photo-2col">
   <div class="photo-2col-item">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;">
-  <rect width="600" height="340" fill="#0e0e0e"/>
+  <rect width="600" height="340" fill="#3e3e3e"/>
   <!-- large format mixer -->
-  <rect x="20" y="140" width="560" height="180" rx="4" fill="#131313" stroke="#1a1a1a" stroke-width="1"/>
-  <rect x="20" y="130" width="560" height="18" rx="2" fill="#161616"/>
+  <rect x="20" y="140" width="560" height="180" rx="4" fill="#131313" stroke="#3a3a3a" stroke-width="1"/>
+  <rect x="20" y="130" width="560" height="18" rx="2" fill="#303030"/>
   <!-- channel strips -->
-  <rect x="35" y="155" width="28" height="150" rx="2" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
-  <rect x="70" y="155" width="28" height="150" rx="2" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
-  <rect x="105" y="155" width="28" height="150" rx="2" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
-  <rect x="140" y="155" width="28" height="150" rx="2" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
-  <rect x="175" y="155" width="28" height="150" rx="2" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
-  <rect x="210" y="155" width="28" height="150" rx="2" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
-  <rect x="245" y="155" width="28" height="150" rx="2" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
-  <rect x="280" y="155" width="28" height="150" rx="2" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
-  <rect x="315" y="155" width="28" height="150" rx="2" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
-  <rect x="350" y="155" width="28" height="150" rx="2" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
-  <rect x="385" y="155" width="28" height="150" rx="2" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
-  <rect x="420" y="155" width="28" height="150" rx="2" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
-  <rect x="455" y="155" width="28" height="150" rx="2" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
-  <rect x="490" y="155" width="28" height="150" rx="2" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
-  <rect x="525" y="155" width="28" height="150" rx="2" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
+  <rect x="35" y="155" width="28" height="150" rx="2" fill="#111" stroke="#3a3a3a" stroke-width="0.5"/>
+  <rect x="70" y="155" width="28" height="150" rx="2" fill="#111" stroke="#3a3a3a" stroke-width="0.5"/>
+  <rect x="105" y="155" width="28" height="150" rx="2" fill="#111" stroke="#3a3a3a" stroke-width="0.5"/>
+  <rect x="140" y="155" width="28" height="150" rx="2" fill="#111" stroke="#3a3a3a" stroke-width="0.5"/>
+  <rect x="175" y="155" width="28" height="150" rx="2" fill="#111" stroke="#3a3a3a" stroke-width="0.5"/>
+  <rect x="210" y="155" width="28" height="150" rx="2" fill="#111" stroke="#3a3a3a" stroke-width="0.5"/>
+  <rect x="245" y="155" width="28" height="150" rx="2" fill="#111" stroke="#3a3a3a" stroke-width="0.5"/>
+  <rect x="280" y="155" width="28" height="150" rx="2" fill="#111" stroke="#3a3a3a" stroke-width="0.5"/>
+  <rect x="315" y="155" width="28" height="150" rx="2" fill="#111" stroke="#3a3a3a" stroke-width="0.5"/>
+  <rect x="350" y="155" width="28" height="150" rx="2" fill="#111" stroke="#3a3a3a" stroke-width="0.5"/>
+  <rect x="385" y="155" width="28" height="150" rx="2" fill="#111" stroke="#3a3a3a" stroke-width="0.5"/>
+  <rect x="420" y="155" width="28" height="150" rx="2" fill="#111" stroke="#3a3a3a" stroke-width="0.5"/>
+  <rect x="455" y="155" width="28" height="150" rx="2" fill="#111" stroke="#3a3a3a" stroke-width="0.5"/>
+  <rect x="490" y="155" width="28" height="150" rx="2" fill="#111" stroke="#3a3a3a" stroke-width="0.5"/>
+  <rect x="525" y="155" width="28" height="150" rx="2" fill="#111" stroke="#3a3a3a" stroke-width="0.5"/>
   <!-- fader knobs -->
-  <rect x="41" y="240" width="16" height="8" rx="1" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="76" y="225" width="16" height="8" rx="1" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="111" y="250" width="16" height="8" rx="1" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="146" y="235" width="16" height="8" rx="1" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="181" y="244" width="16" height="8" rx="1" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="216" y="228" width="16" height="8" rx="1" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="251" y="255" width="16" height="8" rx="1" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="286" y="238" width="16" height="8" rx="1" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="321" y="246" width="16" height="8" rx="1" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="356" y="230" width="16" height="8" rx="1" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="391" y="252" width="16" height="8" rx="1" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="426" y="237" width="16" height="8" rx="1" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="461" y="248" width="16" height="8" rx="1" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="496" y="232" width="16" height="8" rx="1" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="531" y="256" width="16" height="8" rx="1" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
+  <rect x="41" y="240" width="16" height="8" rx="1" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="76" y="225" width="16" height="8" rx="1" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="111" y="250" width="16" height="8" rx="1" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="146" y="235" width="16" height="8" rx="1" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="181" y="244" width="16" height="8" rx="1" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="216" y="228" width="16" height="8" rx="1" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="251" y="255" width="16" height="8" rx="1" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="286" y="238" width="16" height="8" rx="1" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="321" y="246" width="16" height="8" rx="1" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="356" y="230" width="16" height="8" rx="1" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="391" y="252" width="16" height="8" rx="1" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="426" y="237" width="16" height="8" rx="1" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="461" y="248" width="16" height="8" rx="1" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="496" y="232" width="16" height="8" rx="1" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="531" y="256" width="16" height="8" rx="1" fill="#202020" stroke="#525252" stroke-width="0.5"/>
   <!-- hands on faders -->
-  <path d="M160,290 Q170,270 175,248 Q178,240 186,240 Q192,240 192,248 L192,295 Q190,300 184,300 Q175,300 160,290 Z" fill="#1a1a1a"/>
-  <path d="M280,288 Q290,268 295,244 Q298,236 306,236 Q312,236 312,244 L312,292 Q310,298 304,298 Q295,298 280,288 Z" fill="#1a1a1a"/>
+  <path d="M160,290 Q170,270 175,248 Q178,240 186,240 Q192,240 192,248 L192,295 Q190,300 184,300 Q175,300 160,290 Z" fill="#383838"/>
+  <path d="M280,288 Q290,268 295,244 Q298,236 306,236 Q312,236 312,244 L312,292 Q310,298 304,298 Q295,298 280,288 Z" fill="#383838"/>
   <!-- knobs on desk -->
-  <circle cx="55" cy="175" r="8" fill="#161616" stroke="#1e1e1e" stroke-width="0.8"/>
-  <circle cx="90" cy="175" r="8" fill="#161616" stroke="#1e1e1e" stroke-width="0.8"/>
-  <circle cx="125" cy="175" r="8" fill="#161616" stroke="#1e1e1e" stroke-width="0.8"/>
-  <circle cx="160" cy="175" r="8" fill="#161616" stroke="#1e1e1e" stroke-width="0.8"/>
-  <circle cx="195" cy="175" r="8" fill="#161616" stroke="#1e1e1e" stroke-width="0.8"/>
-  <circle cx="230" cy="175" r="8" fill="#161616" stroke="#1e1e1e" stroke-width="0.8"/>
-  <circle cx="265" cy="175" r="8" fill="#161616" stroke="#1e1e1e" stroke-width="0.8"/>
-  <circle cx="300" cy="175" r="8" fill="#161616" stroke="#1e1e1e" stroke-width="0.8"/>
+  <circle cx="55" cy="175" r="8" fill="#161616" stroke="#444" stroke-width="0.8"/>
+  <circle cx="90" cy="175" r="8" fill="#161616" stroke="#444" stroke-width="0.8"/>
+  <circle cx="125" cy="175" r="8" fill="#161616" stroke="#444" stroke-width="0.8"/>
+  <circle cx="160" cy="175" r="8" fill="#161616" stroke="#444" stroke-width="0.8"/>
+  <circle cx="195" cy="175" r="8" fill="#161616" stroke="#444" stroke-width="0.8"/>
+  <circle cx="230" cy="175" r="8" fill="#161616" stroke="#444" stroke-width="0.8"/>
+  <circle cx="265" cy="175" r="8" fill="#161616" stroke="#444" stroke-width="0.8"/>
+  <circle cx="300" cy="175" r="8" fill="#161616" stroke="#444" stroke-width="0.8"/>
   <!-- top light -->
   <radialGradient id="pg" cx="50%" cy="0%" r="60%">
     <stop offset="0%" stop-color="#fff" stop-opacity="0.05"/>
@@ -1277,42 +1277,42 @@
   </div>
   <div class="photo-2col-item">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;">
-  <rect width="600" height="340" fill="#111"/>
+  <rect width="600" height="340" fill="#282828"/>
   <!-- vocal booth walls -->
-  <rect x="100" y="0" width="400" height="340" fill="#0e0e0e"/>
+  <rect x="100" y="0" width="400" height="340" fill="#3e3e3e"/>
   <!-- foam panels on wall -->
-  <rect x="110" y="20" width="55" height="80" rx="3" fill="#131313" stroke="#181818" stroke-width="0.5"/>
-  <rect x="172" y="20" width="55" height="80" rx="3" fill="#131313" stroke="#181818" stroke-width="0.5"/>
-  <rect x="234" y="20" width="55" height="80" rx="3" fill="#131313" stroke="#181818" stroke-width="0.5"/>
-  <rect x="296" y="20" width="55" height="80" rx="3" fill="#131313" stroke="#181818" stroke-width="0.5"/>
-  <rect x="358" y="20" width="55" height="80" rx="3" fill="#131313" stroke="#181818" stroke-width="0.5"/>
-  <rect x="420" y="20" width="70" height="80" rx="3" fill="#131313" stroke="#181818" stroke-width="0.5"/>
-  <rect x="110" y="108" width="55" height="80" rx="3" fill="#131313" stroke="#181818" stroke-width="0.5"/>
-  <rect x="172" y="108" width="55" height="80" rx="3" fill="#131313" stroke="#181818" stroke-width="0.5"/>
-  <rect x="358" y="108" width="55" height="80" rx="3" fill="#131313" stroke="#181818" stroke-width="0.5"/>
-  <rect x="420" y="108" width="70" height="80" rx="3" fill="#131313" stroke="#181818" stroke-width="0.5"/>
+  <rect x="110" y="20" width="55" height="80" rx="3" fill="#131313" stroke="#383838" stroke-width="0.5"/>
+  <rect x="172" y="20" width="55" height="80" rx="3" fill="#131313" stroke="#383838" stroke-width="0.5"/>
+  <rect x="234" y="20" width="55" height="80" rx="3" fill="#131313" stroke="#383838" stroke-width="0.5"/>
+  <rect x="296" y="20" width="55" height="80" rx="3" fill="#131313" stroke="#383838" stroke-width="0.5"/>
+  <rect x="358" y="20" width="55" height="80" rx="3" fill="#131313" stroke="#383838" stroke-width="0.5"/>
+  <rect x="420" y="20" width="70" height="80" rx="3" fill="#131313" stroke="#383838" stroke-width="0.5"/>
+  <rect x="110" y="108" width="55" height="80" rx="3" fill="#131313" stroke="#383838" stroke-width="0.5"/>
+  <rect x="172" y="108" width="55" height="80" rx="3" fill="#131313" stroke="#383838" stroke-width="0.5"/>
+  <rect x="358" y="108" width="55" height="80" rx="3" fill="#131313" stroke="#383838" stroke-width="0.5"/>
+  <rect x="420" y="108" width="70" height="80" rx="3" fill="#131313" stroke="#383838" stroke-width="0.5"/>
   <!-- mic stand -->
-  <line x1="300" y1="80" x2="300" y2="260" stroke="#181818" stroke-width="3"/>
-  <line x1="270" y1="260" x2="330" y2="260" stroke="#181818" stroke-width="3"/>
-  <line x1="285" y1="260" x2="285" y2="290" stroke="#181818" stroke-width="3"/>
-  <line x1="315" y1="260" x2="315" y2="290" stroke="#181818" stroke-width="3"/>
+  <line x1="300" y1="80" x2="300" y2="260" stroke="#383838" stroke-width="3"/>
+  <line x1="270" y1="260" x2="330" y2="260" stroke="#383838" stroke-width="3"/>
+  <line x1="285" y1="260" x2="285" y2="290" stroke="#383838" stroke-width="3"/>
+  <line x1="315" y1="260" x2="315" y2="290" stroke="#383838" stroke-width="3"/>
   <!-- mic head -->
   <ellipse cx="300" cy="82" rx="14" ry="20" fill="none" stroke="#202020" stroke-width="2"/>
-  <ellipse cx="300" cy="82" rx="10" ry="16" fill="#141414"/>
+  <ellipse cx="300" cy="82" rx="10" ry="16" fill="#2e2e2e"/>
   <!-- pop filter -->
-  <circle cx="260" cy="82" r="24" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
-  <line x1="260" y1="58" x2="285" y2="70" stroke="#1a1a1a" stroke-width="1.5"/>
+  <circle cx="260" cy="82" r="24" fill="none" stroke="#3a3a3a" stroke-width="1.5"/>
+  <line x1="260" y1="58" x2="285" y2="70" stroke="#3a3a3a" stroke-width="1.5"/>
   <!-- singer silhouette -->
-  <ellipse cx="300" cy="155" rx="20" ry="22" fill="#171717"/>
-  <path d="M268,310 Q266,225 274,210 Q284,196 300,196 Q316,196 326,210 Q334,225 332,310 Z" fill="#171717"/>
+  <ellipse cx="300" cy="155" rx="20" ry="22" fill="#323232"/>
+  <path d="M268,310 Q266,225 274,210 Q284,196 300,196 Q316,196 326,210 Q334,225 332,310 Z" fill="#323232"/>
   <!-- headphones on singer -->
-  <path d="M280,148 Q280,130 300,130 Q320,130 320,148" fill="none" stroke="#1a1a1a" stroke-width="3.5"/>
-  <rect x="274" y="144" width="10" height="16" rx="5" fill="#181818"/>
-  <rect x="316" y="144" width="10" height="16" rx="5" fill="#181818"/>
+  <path d="M280,148 Q280,130 300,130 Q320,130 320,148" fill="none" stroke="#3a3a3a" stroke-width="3.5"/>
+  <rect x="274" y="144" width="10" height="16" rx="5" fill="#343434"/>
+  <rect x="316" y="144" width="10" height="16" rx="5" fill="#343434"/>
   <!-- cable from headphones -->
-  <path d="M284,152 Q284,200 290,220" fill="none" stroke="#181818" stroke-width="1.5"/>
+  <path d="M284,152 Q284,200 290,220" fill="none" stroke="#383838" stroke-width="1.5"/>
   <!-- light overhead -->
-  <circle cx="300" cy="10" r="15" fill="#161616" stroke="#1a1a1a" stroke-width="1"/>
+  <circle cx="300" cy="10" r="15" fill="#161616" stroke="#3a3a3a" stroke-width="1"/>
   <radialGradient id="bg2" cx="50%" cy="5%" r="60%">
     <stop offset="0%" stop-color="#fff" stop-opacity="0.1"/>
     <stop offset="100%" stop-color="#000" stop-opacity="0"/>
@@ -1369,19 +1369,19 @@
 <div class="photo-3col">
   <div class="photo-3col-item">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;">
-  <rect width="600" height="300" fill="#0a0a0a"/>
+  <rect width="600" height="300" fill="#181818"/>
   <!-- stage platform -->
-  <rect x="50" y="200" width="500" height="100" fill="#111"/>
-  <rect x="50" y="196" width="500" height="8" fill="#161616"/>
+  <rect x="50" y="200" width="500" height="100" fill="#282828"/>
+  <rect x="50" y="196" width="500" height="8" fill="#303030"/>
   <!-- stage beams/trusses -->
-  <rect x="50" y="15" width="500" height="8" fill="#141414"/>
+  <rect x="50" y="15" width="500" height="8" fill="#2e2e2e"/>
   <rect x="50" y="35" width="500" height="5" fill="#121212"/>
   <!-- truss verticals -->
-  <line x1="100" y1="15" x2="100" y2="200" stroke="#131313" stroke-width="1.5"/>
-  <line x1="200" y1="15" x2="200" y2="200" stroke="#131313" stroke-width="1.5"/>
-  <line x1="300" y1="15" x2="300" y2="200" stroke="#131313" stroke-width="1.5"/>
-  <line x1="400" y1="15" x2="400" y2="200" stroke="#131313" stroke-width="1.5"/>
-  <line x1="500" y1="15" x2="500" y2="200" stroke="#131313" stroke-width="1.5"/>
+  <line x1="100" y1="15" x2="100" y2="200" stroke="#282828" stroke-width="1.5"/>
+  <line x1="200" y1="15" x2="200" y2="200" stroke="#282828" stroke-width="1.5"/>
+  <line x1="300" y1="15" x2="300" y2="200" stroke="#282828" stroke-width="1.5"/>
+  <line x1="400" y1="15" x2="400" y2="200" stroke="#282828" stroke-width="1.5"/>
+  <line x1="500" y1="15" x2="500" y2="200" stroke="#282828" stroke-width="1.5"/>
   <!-- light beams -->
   <polygon points="100,20 75,200 125,200" fill="#fff" opacity="0.03"/>
   <polygon points="200,20 165,200 235,200" fill="#fff" opacity="0.04"/>
@@ -1389,20 +1389,20 @@
   <polygon points="400,20 365,200 435,200" fill="#fff" opacity="0.03"/>
   <polygon points="500,20 475,200 525,200" fill="#fff" opacity="0.025"/>
   <!-- main performer -->
-  <ellipse cx="300" cy="148" rx="18" ry="20" fill="#181818"/>
-  <path d="M278,205 Q276,175 282,162 Q290,150 300,150 Q310,150 318,162 Q324,175 322,205 Z" fill="#181818"/>
+  <ellipse cx="300" cy="148" rx="18" ry="20" fill="#343434"/>
+  <path d="M278,205 Q276,175 282,162 Q290,150 300,150 Q310,150 318,162 Q324,175 322,205 Z" fill="#343434"/>
   <!-- arms wide pose -->
-  <line x1="280" y1="172" x2="248" y2="155" stroke="#181818" stroke-width="9" stroke-linecap="round"/>
-  <line x1="320" y1="172" x2="355" y2="152" stroke="#181818" stroke-width="9" stroke-linecap="round"/>
+  <line x1="280" y1="172" x2="248" y2="155" stroke="#383838" stroke-width="9" stroke-linecap="round"/>
+  <line x1="320" y1="172" x2="355" y2="152" stroke="#383838" stroke-width="9" stroke-linecap="round"/>
   <!-- second performer left -->
-  <ellipse cx="160" cy="162" rx="14" ry="16" fill="#151515"/>
-  <path d="M146,205 Q144,178 149,168 Q155,158 160,158 Q165,158 171,168 Q176,178 174,205 Z" fill="#151515"/>
+  <ellipse cx="160" cy="162" rx="14" ry="16" fill="#2c2c2c"/>
+  <path d="M146,205 Q144,178 149,168 Q155,158 160,158 Q165,158 171,168 Q176,178 174,205 Z" fill="#2c2c2c"/>
   <!-- guitar -->
-  <path d="M174,175 Q190,165 196,175 Q202,185 190,190 Q180,193 174,185 Z" fill="#141414"/>
-  <line x1="196" y1="173" x2="220" y2="155" stroke="#141414" stroke-width="2"/>
+  <path d="M174,175 Q190,165 196,175 Q202,185 190,190 Q180,193 174,185 Z" fill="#2e2e2e"/>
+  <line x1="196" y1="173" x2="220" y2="155" stroke="#303030" stroke-width="2"/>
   <!-- third performer right -->
-  <ellipse cx="440" cy="162" rx="14" ry="16" fill="#151515"/>
-  <path d="M426,205 Q424,178 429,168 Q435,158 440,158 Q445,158 451,168 Q456,178 454,205 Z" fill="#151515"/>
+  <ellipse cx="440" cy="162" rx="14" ry="16" fill="#2c2c2c"/>
+  <path d="M426,205 Q424,178 429,168 Q435,158 440,158 Q445,158 451,168 Q456,178 454,205 Z" fill="#2c2c2c"/>
   <!-- stage glow -->
   <radialGradient id="stg" cx="50%" cy="70%" r="55%">
     <stop offset="0%" stop-color="#fff" stop-opacity="0.06"/>
@@ -1413,27 +1413,27 @@
   </div>
   <div class="photo-3col-item">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;">
-  <rect width="300" height="300" fill="#0e0e0e"/>
+  <rect width="300" height="300" fill="#3e3e3e"/>
   <!-- headphone band -->
   <path d="M60,150 Q60,60 150,60 Q240,60 240,150" fill="none" stroke="#1c1c1c" stroke-width="18" stroke-linecap="round"/>
-  <path d="M60,150 Q60,60 150,60 Q240,60 240,150" fill="none" stroke="#222" stroke-width="10" stroke-linecap="round"/>
+  <path d="M60,150 Q60,60 150,60 Q240,60 240,150" fill="none" stroke="#484848" stroke-width="10" stroke-linecap="round"/>
   <!-- ear cups -->
-  <ellipse cx="55" cy="160" rx="36" ry="46" fill="#161616" stroke="#1e1e1e" stroke-width="2"/>
-  <ellipse cx="55" cy="160" rx="26" ry="36" fill="#111" stroke="#181818" stroke-width="1"/>
-  <ellipse cx="55" cy="160" rx="14" ry="20" fill="#141414"/>
-  <ellipse cx="245" cy="160" rx="36" ry="46" fill="#161616" stroke="#1e1e1e" stroke-width="2"/>
-  <ellipse cx="245" cy="160" rx="26" ry="36" fill="#111" stroke="#181818" stroke-width="1"/>
-  <ellipse cx="245" cy="160" rx="14" ry="20" fill="#141414"/>
+  <ellipse cx="55" cy="160" rx="36" ry="46" fill="#161616" stroke="#444" stroke-width="2"/>
+  <ellipse cx="55" cy="160" rx="26" ry="36" fill="#111" stroke="#383838" stroke-width="1"/>
+  <ellipse cx="55" cy="160" rx="14" ry="20" fill="#2e2e2e"/>
+  <ellipse cx="245" cy="160" rx="36" ry="46" fill="#161616" stroke="#444" stroke-width="2"/>
+  <ellipse cx="245" cy="160" rx="26" ry="36" fill="#111" stroke="#383838" stroke-width="1"/>
+  <ellipse cx="245" cy="160" rx="14" ry="20" fill="#2e2e2e"/>
   <!-- cable -->
-  <path d="M55,206 Q55,260 90,270 Q130,278 150,278" fill="none" stroke="#161616" stroke-width="3"/>
+  <path d="M55,206 Q55,260 90,270 Q130,278 150,278" fill="none" stroke="#343434" stroke-width="3"/>
   <!-- adjustment marks -->
-  <line x1="60" y1="95" x2="60" y2="115" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
-  <line x1="240" y1="95" x2="240" y2="115" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round"/>
-  <line x1="60" y1="100" x2="68" y2="100" stroke="#222" stroke-width="1"/>
-  <line x1="60" y1="106" x2="68" y2="106" stroke="#222" stroke-width="1"/>
-  <line x1="60" y1="112" x2="68" y2="112" stroke="#222" stroke-width="1"/>
+  <line x1="60" y1="95" x2="60" y2="115" stroke="#3a3a3a" stroke-width="6" stroke-linecap="round"/>
+  <line x1="240" y1="95" x2="240" y2="115" stroke="#3a3a3a" stroke-width="6" stroke-linecap="round"/>
+  <line x1="60" y1="100" x2="68" y2="100" stroke="#484848" stroke-width="1"/>
+  <line x1="60" y1="106" x2="68" y2="106" stroke="#484848" stroke-width="1"/>
+  <line x1="60" y1="112" x2="68" y2="112" stroke="#484848" stroke-width="1"/>
   <!-- brand mark -->
-  <circle cx="150" cy="60" r="8" fill="#1a1a1a" stroke="#222" stroke-width="1"/>
+  <circle cx="150" cy="60" r="8" fill="#1a1a1a" stroke="#484848" stroke-width="1"/>
   <!-- ambient -->
   <radialGradient id="hpg" cx="50%" cy="50%" r="50%">
     <stop offset="0%" stop-color="#fff" stop-opacity="0.05"/>
@@ -1444,62 +1444,62 @@
   </div>
   <div class="photo-3col-item">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;">
-  <rect width="300" height="300" fill="#0e0e0e"/>
+  <rect width="300" height="300" fill="#3e3e3e"/>
   <!-- desk surface -->
-  <rect x="0" y="80" width="300" height="220" fill="#111"/>
+  <rect x="0" y="80" width="300" height="220" fill="#282828"/>
   <!-- knob rows -->
-  <circle cx="35" cy="110" r="12" fill="#161616" stroke="#1e1e1e" stroke-width="1"/>
+  <circle cx="35" cy="110" r="12" fill="#161616" stroke="#444" stroke-width="1"/>
   <line x1="35" y1="98" x2="35" y2="106" stroke="#252525" stroke-width="1.5"/>
-  <circle cx="75" cy="110" r="12" fill="#161616" stroke="#1e1e1e" stroke-width="1"/>
+  <circle cx="75" cy="110" r="12" fill="#161616" stroke="#444" stroke-width="1"/>
   <line x1="83" y1="103" x2="77" y2="109" stroke="#252525" stroke-width="1.5"/>
-  <circle cx="115" cy="110" r="12" fill="#161616" stroke="#1e1e1e" stroke-width="1"/>
+  <circle cx="115" cy="110" r="12" fill="#161616" stroke="#444" stroke-width="1"/>
   <line x1="115" y1="98" x2="115" y2="106" stroke="#252525" stroke-width="1.5"/>
-  <circle cx="155" cy="110" r="12" fill="#161616" stroke="#1e1e1e" stroke-width="1"/>
+  <circle cx="155" cy="110" r="12" fill="#161616" stroke="#444" stroke-width="1"/>
   <line x1="147" y1="103" x2="153" y2="109" stroke="#252525" stroke-width="1.5"/>
-  <circle cx="195" cy="110" r="12" fill="#161616" stroke="#1e1e1e" stroke-width="1"/>
+  <circle cx="195" cy="110" r="12" fill="#161616" stroke="#444" stroke-width="1"/>
   <line x1="195" y1="122" x2="195" y2="114" stroke="#252525" stroke-width="1.5"/>
-  <circle cx="235" cy="110" r="12" fill="#161616" stroke="#1e1e1e" stroke-width="1"/>
+  <circle cx="235" cy="110" r="12" fill="#161616" stroke="#444" stroke-width="1"/>
   <line x1="243" y1="103" x2="237" y2="109" stroke="#252525" stroke-width="1.5"/>
-  <circle cx="275" cy="110" r="12" fill="#161616" stroke="#1e1e1e" stroke-width="1"/>
+  <circle cx="275" cy="110" r="12" fill="#161616" stroke="#444" stroke-width="1"/>
   <line x1="275" y1="98" x2="275" y2="106" stroke="#252525" stroke-width="1.5"/>
   <!-- row 2 smaller knobs -->
-  <circle cx="35" cy="145" r="9" fill="#141414" stroke="#1a1a1a" stroke-width="1"/>
-  <circle cx="75" cy="145" r="9" fill="#141414" stroke="#1a1a1a" stroke-width="1"/>
-  <circle cx="115" cy="145" r="9" fill="#141414" stroke="#1a1a1a" stroke-width="1"/>
-  <circle cx="155" cy="145" r="9" fill="#141414" stroke="#1a1a1a" stroke-width="1"/>
-  <circle cx="195" cy="145" r="9" fill="#141414" stroke="#1a1a1a" stroke-width="1"/>
-  <circle cx="235" cy="145" r="9" fill="#141414" stroke="#1a1a1a" stroke-width="1"/>
-  <circle cx="275" cy="145" r="9" fill="#141414" stroke="#1a1a1a" stroke-width="1"/>
+  <circle cx="35" cy="145" r="9" fill="#141414" stroke="#3a3a3a" stroke-width="1"/>
+  <circle cx="75" cy="145" r="9" fill="#141414" stroke="#3a3a3a" stroke-width="1"/>
+  <circle cx="115" cy="145" r="9" fill="#141414" stroke="#3a3a3a" stroke-width="1"/>
+  <circle cx="155" cy="145" r="9" fill="#141414" stroke="#3a3a3a" stroke-width="1"/>
+  <circle cx="195" cy="145" r="9" fill="#141414" stroke="#3a3a3a" stroke-width="1"/>
+  <circle cx="235" cy="145" r="9" fill="#141414" stroke="#3a3a3a" stroke-width="1"/>
+  <circle cx="275" cy="145" r="9" fill="#141414" stroke="#3a3a3a" stroke-width="1"/>
   <!-- fader section -->
-  <rect x="20" y="170" width="260" height="100" rx="3" fill="#0e0e0e" stroke="#181818" stroke-width="0.5"/>
+  <rect x="20" y="170" width="260" height="100" rx="3" fill="#0e0e0e" stroke="#383838" stroke-width="0.5"/>
   <!-- fader tracks -->
-  <rect x="35" y="178" width="5" height="80" rx="2" fill="#141414"/>
-  <rect x="75" y="178" width="5" height="80" rx="2" fill="#141414"/>
-  <rect x="115" y="178" width="5" height="80" rx="2" fill="#141414"/>
-  <rect x="155" y="178" width="5" height="80" rx="2" fill="#141414"/>
-  <rect x="195" y="178" width="5" height="80" rx="2" fill="#141414"/>
-  <rect x="235" y="178" width="5" height="80" rx="2" fill="#141414"/>
-  <rect x="275" y="178" width="5" height="80" rx="2" fill="#141414"/>
+  <rect x="35" y="178" width="5" height="80" rx="2" fill="#2e2e2e"/>
+  <rect x="75" y="178" width="5" height="80" rx="2" fill="#2e2e2e"/>
+  <rect x="115" y="178" width="5" height="80" rx="2" fill="#2e2e2e"/>
+  <rect x="155" y="178" width="5" height="80" rx="2" fill="#2e2e2e"/>
+  <rect x="195" y="178" width="5" height="80" rx="2" fill="#2e2e2e"/>
+  <rect x="235" y="178" width="5" height="80" rx="2" fill="#2e2e2e"/>
+  <rect x="275" y="178" width="5" height="80" rx="2" fill="#2e2e2e"/>
   <!-- fader caps at different heights -->
-  <rect x="28" y="212" width="19" height="10" rx="2" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="68" y="198" width="19" height="10" rx="2" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="108" y="225" width="19" height="10" rx="2" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="148" y="207" width="19" height="10" rx="2" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="188" y="218" width="19" height="10" rx="2" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="228" y="195" width="19" height="10" rx="2" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
-  <rect x="268" y="230" width="19" height="10" rx="2" fill="#202020" stroke="#2a2a2a" stroke-width="0.5"/>
+  <rect x="28" y="212" width="19" height="10" rx="2" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="68" y="198" width="19" height="10" rx="2" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="108" y="225" width="19" height="10" rx="2" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="148" y="207" width="19" height="10" rx="2" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="188" y="218" width="19" height="10" rx="2" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="228" y="195" width="19" height="10" rx="2" fill="#202020" stroke="#525252" stroke-width="0.5"/>
+  <rect x="268" y="230" width="19" height="10" rx="2" fill="#202020" stroke="#525252" stroke-width="0.5"/>
   <!-- VU meters -->
-  <rect x="0" y="80" width="300" height="18" fill="#0d0d0d"/>
-  <rect x="10" y="84" width="50" height="10" rx="1" fill="#141414"/>
-  <rect x="10" y="84" width="32" height="10" rx="1" fill="#1e1e1e"/>
-  <rect x="70" y="84" width="50" height="10" rx="1" fill="#141414"/>
-  <rect x="70" y="84" width="44" height="10" rx="1" fill="#1e1e1e"/>
-  <rect x="130" y="84" width="50" height="10" rx="1" fill="#141414"/>
-  <rect x="130" y="84" width="22" height="10" rx="1" fill="#1e1e1e"/>
-  <rect x="190" y="84" width="50" height="10" rx="1" fill="#141414"/>
-  <rect x="190" y="84" width="38" height="10" rx="1" fill="#1e1e1e"/>
-  <rect x="250" y="84" width="45" height="10" rx="1" fill="#141414"/>
-  <rect x="250" y="84" width="28" height="10" rx="1" fill="#1e1e1e"/>
+  <rect x="0" y="80" width="300" height="18" fill="#3c3c3c"/>
+  <rect x="10" y="84" width="50" height="10" rx="1" fill="#2e2e2e"/>
+  <rect x="10" y="84" width="32" height="10" rx="1" fill="#3e3e3e"/>
+  <rect x="70" y="84" width="50" height="10" rx="1" fill="#2e2e2e"/>
+  <rect x="70" y="84" width="44" height="10" rx="1" fill="#3e3e3e"/>
+  <rect x="130" y="84" width="50" height="10" rx="1" fill="#2e2e2e"/>
+  <rect x="130" y="84" width="22" height="10" rx="1" fill="#3e3e3e"/>
+  <rect x="190" y="84" width="50" height="10" rx="1" fill="#2e2e2e"/>
+  <rect x="190" y="84" width="38" height="10" rx="1" fill="#3e3e3e"/>
+  <rect x="250" y="84" width="45" height="10" rx="1" fill="#2e2e2e"/>
+  <rect x="250" y="84" width="28" height="10" rx="1" fill="#3e3e3e"/>
   <!-- glow -->
   <radialGradient id="dg" cx="50%" cy="40%" r="50%">
     <stop offset="0%" stop-color="#fff" stop-opacity="0.04"/>
@@ -1584,26 +1584,26 @@
 <!-- PHOTO QUOTE BREAK 2 -->
 <div class="section-photo-full">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;">
-  <rect width="1200" height="420" fill="#0a0a0a"/>
+  <rect width="1200" height="420" fill="#181818"/>
   <!-- wide bokeh / abstract light circles -->
-  <circle cx="800" cy="100" r="180" fill="none" stroke="#161616" stroke-width="60" opacity="0.8"/>
-  <circle cx="900" cy="250" r="120" fill="none" stroke="#141414" stroke-width="40" opacity="0.6"/>
-  <circle cx="1050" cy="150" r="90" fill="none" stroke="#181818" stroke-width="30" opacity="0.5"/>
+  <circle cx="800" cy="100" r="180" fill="none" stroke="#343434" stroke-width="60" opacity="0.8"/>
+  <circle cx="900" cy="250" r="120" fill="none" stroke="#303030" stroke-width="40" opacity="0.6"/>
+  <circle cx="1050" cy="150" r="90" fill="none" stroke="#383838" stroke-width="30" opacity="0.5"/>
   <circle cx="750" cy="320" r="150" fill="none" stroke="#151515" stroke-width="50" opacity="0.5"/>
-  <circle cx="1100" cy="350" r="100" fill="none" stroke="#161616" stroke-width="35" opacity="0.6"/>
+  <circle cx="1100" cy="350" r="100" fill="none" stroke="#343434" stroke-width="35" opacity="0.6"/>
   <!-- artistic figure -->
-  <ellipse cx="700" cy="160" rx="28" ry="32" fill="#161616"/>
-  <path d="M658,380 Q654,265 664,240 Q678,215 700,215 Q722,215 736,240 Q746,265 742,380 Z" fill="#161616"/>
+  <ellipse cx="700" cy="160" rx="28" ry="32" fill="#303030"/>
+  <path d="M658,380 Q654,265 664,240 Q678,215 700,215 Q722,215 736,240 Q746,265 742,380 Z" fill="#303030"/>
   <!-- extended arm artistic pose -->
-  <line x1="660" y1="275" x2="590" y2="240" stroke="#161616" stroke-width="14" stroke-linecap="round"/>
-  <line x1="740" y1="275" x2="820" y2="235" stroke="#161616" stroke-width="14" stroke-linecap="round"/>
+  <line x1="660" y1="275" x2="590" y2="240" stroke="#343434" stroke-width="14" stroke-linecap="round"/>
+  <line x1="740" y1="275" x2="820" y2="235" stroke="#343434" stroke-width="14" stroke-linecap="round"/>
   <!-- geometric elements -->
   <rect x="820" y="80" width="2" height="260" fill="#1a1a1a" opacity="0.6"/>
   <rect x="870" y="120" width="2" height="180" fill="#1a1a1a" opacity="0.4"/>
   <rect x="920" y="60" width="2" height="300" fill="#1a1a1a" opacity="0.3"/>
   <!-- horizontal lines -->
-  <line x1="600" y1="0" x2="1200" y2="0" stroke="#161616" stroke-width="0.5" opacity="0.5"/>
-  <line x1="600" y1="420" x2="1200" y2="420" stroke="#161616" stroke-width="0.5" opacity="0.5"/>
+  <line x1="600" y1="0" x2="1200" y2="0" stroke="#343434" stroke-width="0.5" opacity="0.5"/>
+  <line x1="600" y1="420" x2="1200" y2="420" stroke="#343434" stroke-width="0.5" opacity="0.5"/>
   <!-- gradient overlay for quote -->
   <linearGradient id="q2g" x1="0%" y1="0%" x2="100%" y2="0%">
     <stop offset="0%" stop-color="#0a0a0a" stop-opacity="0.95"/>
